@@ -1,0 +1,37 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+FromDate	String	150	12/02/2016
+ToDate	String	150	12/02/2016
+SalesOrderNo	string	100	12212
+SalesOrderDate	String	150	12/02/2016
+GoDownNo	string	100	2444
+GoDownName	string	150	PartyName
+VarietyCode	string	100	VarietyCode
+VarietyName	string	150	VarietyName
+DeliveryFrom	string	100	122
+DeliveryAt	string	100	122
+BaleNo	string	100	122
+NoOfBale	string	100	20
+Rate	string	100	2000
+LineTotal	string	100	23000
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       
+       

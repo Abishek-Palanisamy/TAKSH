@@ -1,0 +1,28 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+FromDate	String	100	12/12/2016
+ToDate		String	100	12/12/2016
+VarietyCode	string	100	123
+VarietyName	string	100	123
+OStockBale	string	100	123
+OStockKg	string	100	123	
+WListBale	string	100	123		
+WListKg		string	100	123	
+IssueBale	string	100	123	
+IssueKg		string	100	123		
+ClosingBale	string	100	123	
+ClosingKg	string	100	123	
+ScrabKg		string	100	123
+ScrabBale	string	100	123
+LotNo		string	100	123
+
+
+
+
+
+
+

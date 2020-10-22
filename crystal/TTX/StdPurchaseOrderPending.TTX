@@ -1,0 +1,16 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+StdPONo		string	150	Enq00115_16
+StdPODate	DateTime	12/12/2010
+SuppName	string	150	AARTHI
+DeliveryDate	DateTime	12/12/2010
+DeliveryAt	string	100	123
+ItemCode	string	100	123
+ItemName	string	100	AARTHI
+OrderQty	string	100	123
+ReceivedQty	string	100	123
+PendingQty	string	100	123

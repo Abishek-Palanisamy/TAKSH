@@ -1,0 +1,19 @@
+Supp_Name	string	150	Supp_Name
+NoOfBale	string	100	123
+payAmount	string	100	123
+Advance		string	100	234
+NetAmount	string	100	234
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+TransNo		String	150	Enq00115_16
+Date		DateTime	12/12/2010
+Type		String	400	Parthi
+Supplier_Name	String	150	Parthi
+Bill_Amt	Number	200
+Paid_Amt	Number	200
+Advance_Amt	Number	200
+

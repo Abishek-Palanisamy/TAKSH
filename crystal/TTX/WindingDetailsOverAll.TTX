@@ -1,0 +1,28 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+Trans_No	string	150	Enq00115_16
+Trans_Date	string	120	12/12/2010
+Shift		string	150	1234.50
+ToGoDownID	string	150	1234.50
+ToGoDownName	string	150	1234.50
+Unit		string	150	AARTHI
+Side		string	150	AARTHI
+Color		string	150	Color
+LotNo		string	120	12/12/2010
+MachineCode	string	150	1234.50
+MachineName	string	150	1234.50
+DrumAllot	string	150	ItemName
+DoffCone	string	100	DeptCode
+ConeWeight	string	100	DeptName
+Production	string	100	WarehouseCode
+HardWaste	string	100	WarehouseName
+Efficiency	string	100	ZoneCode
+CountID		string	100	ZoneCode
+CountName	string	100	ZoneCode
+
+
+

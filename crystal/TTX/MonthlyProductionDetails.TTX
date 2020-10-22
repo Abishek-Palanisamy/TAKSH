@@ -1,0 +1,11 @@
+CompanyName	string	255	CompanyName
+Address1	string	255	Address1
+Address2	string	255	Address2
+ProductionDate	string	255	26/04/2016
+MachineName	string	255	MachineName
+CountName	string	255	CountName
+ActProd		string	255	42154.06
+ActHank		string	255	42154.06
+StdProd		string	255	42154.06
+
+ 

@@ -1,0 +1,61 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+FromDate	String	150	12/02/2016
+ToDate	String	150	12/02/20
+SupplierCode	string	150	SupplierCode
+SupplierName	String	150	SupplierName
+VarietyCode	string	150	VarietyCode
+VarietyName	string	150	VarietyName
+CurrentDate	string	120	12/12/2016
+IssueDate	string	120	12/12/2016
+LotNo	number	150	123	
+01	number	150	123
+02	number	150	123
+03	number	150	123
+04	number	150	123
+05	number	150	123
+06	number	150	123
+07	number	150	123
+08	number	150	123
+09	number	150	123
+10	number	150	123
+11	number	150	123
+12	number	150	123
+13	number	150	123
+14	number	150	123
+15	number	150	123
+16	number	150	123
+17	number	150	123
+18	number	150	123
+19	number	150	123
+20	number	150	123
+21	number	150	123
+22	number	150	123
+23	number	150	123
+24	number	150	123
+25	number	150	123
+26	number	150	123
+27	number	150	123
+28	number	150	123
+29	number	150	123
+30	number	150	123
+31	number	150	123
+Total	number	150	132	123.00	
+
+
+
+
+
+
+
+
+
+
+
+
+       
+  

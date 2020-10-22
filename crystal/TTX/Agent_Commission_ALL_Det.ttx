@@ -1,0 +1,4 @@
+AgentName		String	150	ABIRAMI TRADING COMPANEY
+NetAmount		number		4200.00
+AgentCommission		number		2345.45
+Agent_Paid_Amount	number		1450.00

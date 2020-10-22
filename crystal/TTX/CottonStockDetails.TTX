@@ -1,0 +1,25 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+LotNo		string	100	ssadadssda
+TotalQty	string	100	ssadadssda
+VariteyCode	string	100	123
+VariteyName	string	100	123
+CandyWeight 	string	100	WN1
+ZoneName	string	100	ZN1
+BinName		string	100	Bin1
+
+
+
+
+
+
+
+
+
+
+
+

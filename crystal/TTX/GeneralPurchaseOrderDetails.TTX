@@ -1,0 +1,33 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+GenPONo		string	150	Enq00115_16
+GenPODate	DateTime	12/12/2010
+SuppName	String	150	Enq00115_16
+SuppQtnNo	String	150	Enq00115_16
+SuppQtnDate	DateTime	12/12/2010
+DeliveryMode	string	150	AARTHICOACH
+DeliveryDate	DateTime	12/12/2010
+DeliveryAt	string	150	BUILDERS
+PaymentMode	string	150	NotWorking
+DeptName	string	150	WN1
+PaymentTerms	string	100	ssadadssda
+Description	string	100	ssadadssda
+Note		string	100	ssadadssda
+Others		string	100	1234
+TotalAmt	string	100	1234
+Discount	string	100	1234
+TaxPer		string	100	1234
+TaxAmount	string	100	1234
+OtherCharge	string	100	1234
+NetAmount	string	100	1234
+ItemCode	string	100	ssadadssda
+ItemName	string	100	ssadadssda
+UomCode		string	100	ssadadssda
+OrderQty	string	100	3456
+Rate		string	100	3456
+Remarks		string	100	ssadadssda
+LineTotal	string	100	3456

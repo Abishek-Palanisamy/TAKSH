@@ -1,0 +1,33 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+FromDate	String	150	12/02/2016
+ToDate	String	150	12/02/20
+PurchaseOrderNo	string	100	12212
+PurchaseOrderDate	String	150	12/02/2016
+PartyName	string	150	PartyName
+VarietyCode	string	150	VarietyCode
+VarietyName	string	150	VarietyName
+OrderedBale	string	100	122
+ReceivedBale	string	100	122
+Balance	string	100	122
+CurrentDate	String	150	12/02/2016
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       
+       

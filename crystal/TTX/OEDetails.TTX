@@ -1,0 +1,50 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+Trans_No	string	150	Enq00115_16
+Trans_Date	string	120	12/12/2010
+Unit		string	150	AARTHI
+EmpName		string	150	AARTHI
+Color		string	150	Enq00115_16
+LotNo		string	120	12/12/2010
+Mixing_issue	string	150	AARTHI
+ShiftName	string	150	1234.50
+MachineName	string	150	1234.50
+NoofRoter	string	150	1234.50
+WorkRoter	string	150	ItemCode
+CountName	string	150	ItemCode
+StdProd		string	150	ItemName
+ActProd		string	100	DeptCode
+Utility		string	100	DeptName
+Efficiency	string	100	WarehouseCode
+SliverWaste	string	100	WarehouseName
+StopRoter	string	100	ZoneCode
+StoppageMins 	string	100	ZoneName
+ReceivedQty	string	150	1234.50
+PrevRate	string	150	1234.50
+ItemRate	string	150	1234.50
+ItemTotal	string	150	1234.50
+Discount_Per	string	150	1234.50
+Discount	string	150	1234.50
+TaxPer		string	150	1234.50
+TaxAmount	string	150	1234.50
+BDUTaxPer	string	150	1234.50
+BDUTaxAmount	string	150	1234.50
+OtherCharge	string	150	1234.50
+LineTotal	string	100	1234.50
+CGSTPer		string	100	1234.50
+CGSTAmount	string	100	1234.50
+SGSTPer		string	100	1234.50
+SGSTAmount	string	100	1234.50
+IGSTPer		string	100	1234.50
+IGSTAmount	string	100	1234.50
+TaxableValue	string	100	1234.50
+shift I		string	150	123.450
+shift II	string	150	123.450
+shift III	string	150	123.450
+
+
+

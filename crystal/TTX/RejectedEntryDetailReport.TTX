@@ -1,0 +1,31 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+FromDate	String	150	12/02/2016
+ToDate	String	150	12/02/20
+RejectedEntryNo	String	150	1298
+RejectedEntryDate	String	150	12/02/2016
+LotNo	String	150	123	
+LotDate	String	150	12/02/2016
+InvoiceNo	String	150	InvoiceNo
+InvoiceDate	String	150	InvoiceDate
+SupplierCode	String	150	SupplierCode
+SupplierName	String	150	SupplierName
+BaleNo	String	150	723687
+VarietyCode	String	150	VarietyCode
+VarietyName	String	150	VarietyName
+NoOfBale	String	150	723687
+TotalWeight	String	150	72333
+BaleWeight	String	150	12333
+Reason	String	150	RejectionEntry
+FinancialYear	String	150	FinancialYear
+LorryNo	String	150	TN321987
+CandyWeight	String	150	123445
+
+
+
+       
+       

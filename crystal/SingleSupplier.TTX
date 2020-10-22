@@ -1,0 +1,5 @@
+PurchaseOrderNo	string	150	Enq00115_16
+NoOfBale	string	100	123
+payAmount	string	100	123
+Advance		string	100	234
+NetAmount	string	100	234

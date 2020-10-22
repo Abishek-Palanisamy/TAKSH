@@ -1,0 +1,6 @@
+Supp_Name	string	150	Supp_Name
+PurchaseOrderNo	string	150	ENQ01123
+NoOfBale	string	100	123
+payAmount	string	100	123
+Advance		string	100	234
+NetAmount	string	100	234

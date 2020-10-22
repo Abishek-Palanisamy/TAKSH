@@ -1,0 +1,34 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+FromDate	String	150	12/02/2016
+ToDate	String	150	12/02/20
+TransDate	String	150	12/02/20
+SupplierCode	string	150	SupplierCode
+SupplierName	String	150	SupplierName
+VarietyCode	string	150	VarietyCode
+VarietyName	string	150	VarietyName
+LotNo	number	150	123
+NoOfBale	string	100	122
+InvoiceWeight	string	122	1242343
+CurrentDate	String	150	12/02/2016
+GoDownID	string	100	122
+GoDownName	string	100	GoDownName
+
+
+
+
+
+
+
+
+
+
+
+
+
+       
+       

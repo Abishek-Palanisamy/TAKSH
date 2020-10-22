@@ -1,0 +1,22 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+MatIssueReturnNo	String	150	Enq00115_16
+MatIssueReturnDate	DateTime	12/12/2010
+WarehouseName	string	150	WN1
+DeptName	String	150	ACCOUNTS
+MatIssueNo	string	200	MR00115_16
+MatIssueDate	DateTime	12/12/2010
+CostCenterName	string	200	Name1
+Returnby	string	200	EName
+Receivedby	string	200	AARTHI
+ItemCode	string	100	ssadadssda
+ItemName	string	100	ssadadssda
+UomCode		string	100	ssadadssda
+ReturnQty	string	100	1234
+Value		string	100	3456
+ZoneName	string	100	ZN1
+BinName		string	100	BN1

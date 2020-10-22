@@ -1,0 +1,40 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+Issue_Entry_No	String	150	12039
+Issue_Entry_Date	String	150	12/02/2016
+YarnLotNo	string	150	12345
+TotalBale	String	150	1234.40
+TotalWeight	String	150	12332
+Unit		String	150	Unit
+ColorName	string	122	ColorName
+LotNo		string	233	12345
+LotDate		string	232	12/02/2016
+InvoiceNo	string	452	12039
+InvoiceDate	string	232	12/02/2016
+CountCode	string	232	CountCode
+CountName	string	232	CountName
+VarietyCode	string	212	VarietyCode
+VarietyName	string	212	VarietyName
+Supp_Code	string	212	Supp_Code
+Supp_Name	string	212	Supp_Name
+BaleNo		string	212	BaleNo
+NoOfBale	string	212	123
+BaleWeight	string	212	1235.60
+GoDownID	string	212	GoDownID
+GoDownName	string	212	GoDownName
+
+
+
+
+
+
+
+
+
+
+       
+       

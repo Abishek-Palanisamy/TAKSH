@@ -1,0 +1,42 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+FromDate	String	150	12/02/2016
+ToDate	String	150	12/02/2016
+CottonInwardsNo	String	150	1298
+CottonInwardsDate	String	150	12/02/2016
+LotNo	String	150	123	
+LotDate	String	150	12/02/2016
+SupplierCode	String	150	SupplierCode
+SupplierName	String	150	SupplierName
+InvoiceNo	String	150	InvoiceNo
+InvoiceDate	String	150	InvoiceDate
+TransportCode	String	150	TransportCode
+TransportName	String	150	TransportName
+StationCode	String	150	StationCode
+StationName	String	150	StationName
+LorryNo	String	150	LorryNo
+LorryFright	String	150	LorryFright
+PartyLotNo	String	150	PartyLotNo
+PressMarkNo	String	150	PressMarkNo
+VarietyCode	String	150	VarietyCode
+VarietyName	String	150	VarietyName
+NoOfBale	String	150	723687
+BaleNo	String	150	BaleNo
+BaleWeight	String	150	12344
+RatePerCandy	String	150	RatePerCandy
+CandyWeight	String	150	CandyWeight
+Cotton_Stable	String	150	14.3
+Cotton_Mic	String	150	1.5
+
+
+
+
+
+
+       
+       
+       

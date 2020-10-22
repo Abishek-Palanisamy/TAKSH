@@ -1,0 +1,31 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+FromDate	String	150	12/02/2016
+ToDate	String	150	12/02/2016
+Advance_No	String	150	12039
+Advance_Date	String	150	12/02/2016
+SupplierCode	string	150	SupplierCode
+SupplierName	String	150	SupplierName
+AgentID	String	150	12332
+AgentName	String	150	AgentName
+AdvanceAmount	string	122	1242343
+Description	string	233	Description
+Remarks	string	232	Remarks
+Title	string	452	TitleOftheReport
+	
+
+
+
+
+
+
+
+
+
+
+       
+       

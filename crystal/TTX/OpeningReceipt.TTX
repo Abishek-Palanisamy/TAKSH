@@ -1,0 +1,17 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+OpenRecpNo	string	150	Enq00115_16
+OpenRecpDate	DateTime	12/12/2010
+WarehouseName	string	150	WN1
+ItemCode	string	100	ssadadssda
+ItemName	string	100	ssadadssda
+ValuationType	string	100	FIFO
+UomCode		string	100	ssadadssda
+ZoneName	string	100	ZN1
+BinName		string	100	BN1
+OpenQty		string	100	123
+OpenValue	string	100	100

@@ -1,0 +1,17 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+ItemCode	String	150	Enq00115_16
+ItemName	String	150	Parthi
+PurchaseUOM	String	150	Parthi
+Qty		string	150	Parthi
+Value		String	120	Parthi
+
+
+
+
+
+

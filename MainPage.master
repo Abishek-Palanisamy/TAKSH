@@ -1,0 +1,335 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MainPage.master.cs" Inherits="MainPage" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>ERP Module</title>
+     <!-- Styles -->
+        <link href='http://fonts.googleapis.com/css?family=Ubuntu:300,400,500,700' rel='stylesheet' type='text/css'>
+        <link href="<%= ResolveUrl("assets/plugins/pace-master/themes/blue/pace-theme-flash.css") %>" rel="stylesheet"/>
+        <link href="<%= ResolveUrl("assets/plugins/uniform/css/uniform.default.min.css") %>" rel="stylesheet"/>
+        <link href="<%= ResolveUrl("assets/plugins/bootstrap/css/bootstrap.min.css") %>" rel="stylesheet" type="text/css"/>
+        <link href="<%= ResolveUrl("assets/plugins/fontawesome/css/font-awesome.css") %>" rel="stylesheet" type="text/css"/>
+        <link href="<%= ResolveUrl("assets/plugins/line-icons/simple-line-icons.css") %>" rel="stylesheet" type="text/css"/>	
+        <link href="<%= ResolveUrl("assets/plugins/waves/waves.min.css") %>" rel="stylesheet" type="text/css"/>	
+        <link href="<%= ResolveUrl("assets/plugins/switchery/switchery.min.css") %>" rel="stylesheet" type="text/css"/>
+        <link href="<%= ResolveUrl("assets/plugins/3d-bold-navigation/css/style.css") %>" rel="stylesheet" type="text/css"/>	
+        <link href="<%= ResolveUrl("assets/plugins/slidepushmenus/css/component.css") %>" rel="stylesheet" type="text/css"/>
+        <link href="<%= ResolveUrl("assets/plugins/select2/css/select2.min.css") %>" rel="stylesheet" type="text/css"/>
+        <link href="<%= ResolveUrl("assets/plugins/datatables/css/jquery.datatables.min.css") %>" rel="stylesheet" type="text/css"/>
+        <link href="<%= ResolveUrl("assets/plugins/datatables/css/jquery.datatables_themeroller.css") %>" rel="stylesheet" type="text/css"/>
+        <link href="<%= ResolveUrl("assets/plugins/x-editable/bootstrap3-editable/css/bootstrap-editable.css") %>" rel="stylesheet" type="text/css"/>
+        <link href="<%= ResolveUrl("assets/plugins/bootstrap-datepicker/css/datepicker3.css") %>" rel="stylesheet" type="text/css"/>
+        
+
+        <link href="<%= ResolveUrl("assets/plugins/sweetalert-master/dist/sweetalert.css") %>" rel="stylesheet" type="text/css"/>
+        <script src='<%= ResolveUrl("assets/plugins/sweetalert-master/dist/sweetalert.min.js") %>'></script>
+        <!-- Theme Styles -->
+        <%--<link href="assets/css/modern.min.css" rel="stylesheet" type="text/css"/>--%>
+        <link href="<%= ResolveUrl("assets/css/modern.min.css") %>" rel="stylesheet" type="text/css"/>
+        <link href="<%= ResolveUrl("assets/css/custom.css") %>" rel="stylesheet" type="text/css"/>
+        
+        <%--<script src="assets/plugins/3d-bold-navigation/js/modernizr.js"></script>--%>
+        <script src="<%= ResolveUrl("assets/plugins/3d-bold-navigation/js/modernizr.js") %>"></script>
+        
+        
+        <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+        <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+        <![endif]-->
+        <script type ="text/jscript" >
+            function GoBack() {
+                window.history.forward();
+            }
+        </script>
+        
+        <%--<script type="text/javascript">
+                                 function dataTable_Reload() {                                     
+                                     var table = $('#example').DataTable({
+                                         ajax: "data.json"
+                                     });
+                                     setInterval(function() {
+                                         table.ajax.reload(null, false); // user paging is not reset on reload
+                                     }, 30000);
+                                 }
+    
+                            </script>--%>
+<style>
+
+.txtcenter_head
+{
+    text-align: center;
+    padding-left:35%;
+}
+</style> 
+    <asp:ContentPlaceHolder id="head" runat="server">
+    
+    </asp:ContentPlaceHolder>
+</head>
+<body onload="GoBack();" class="page-header-fixed compact-menu page-horizontal-bar">
+    <form id="form1" runat="server">
+   <cc1:ToolkitScriptManager runat="server" EnableScriptGlobalization="true" EnableScriptLocalization="true"
+                ID="ScriptManager1" EnablePartialRendering="true">
+            </cc1:ToolkitScriptManager>
+    
+    <main class="page-content content-wrap">
+            <div class="navbar">
+            <div class="btn logo-box" style="padding-right: 30px;">
+                        
+                        
+                        <a href="Dashboard.aspx" class="logo-text"><img src="<%= ResolveUrl("assets/images/common/logo.png") %>" />
+                    </div><!-- Logo Box -->
+                <div class="navbar-inner container">                    
+                    
+                    <div class="topmenu-outer">
+                        <div class="top-menu">
+                            <div class="txtcenter_head">
+                                 <ul class="nav navbar-nav navbar-center">
+                                 <li>
+                                   <a href="#" class="dropdown-toggle waves-effect waves-button waves-classic" data-toggle="dropdown">
+                                        <asp:Label ID="lblCompanyName" runat="server" class="user-name" Text="MAX SYSTEMS" 
+                                           Font-Bold="True" Font-Size="19" Font-Names="Aharoni" ></asp:Label> 
+                                   </a>
+                                 </li>
+                               </ul>
+                            </div>
+                             <ul class="nav navbar-nav navbar-right">
+                            <li class="dropdown">                            
+                                <%--Go to Cotton--%>
+                                <asp:Label ID="btnCotton" runat="server" Text=""></asp:Label>                           
+                                <%--Go to Production--%>
+                                <asp:ImageButton ID="btnProduction" runat="server" 
+                                    ImageUrl="~/assets/images/sales/production.jpg" onclick="btnProduction_Click"></asp:ImageButton>
+                                <%--Go to Maintenance--%>
+                                <asp:ImageButton ID="btnMain_Lint" runat="server" Width="60px" Height="60px" 
+                                            ImageUrl="~/assets/images/sales/maintainance.jpg" onclick="btnMain_Lint_Click" />
+                                <%--Go to Quality_Analysis--%>
+                                <asp:ImageButton ID="btnQuality_Analysis_Link" runat="server" 
+                                    ImageUrl="~/assets/images/sales/qa.jpg" onclick="btnQuality_Analysis_Link_Click"></asp:ImageButton>    
+                                <%--Go to Stores--%>
+                                <asp:ImageButton ID="btnStores_Link" runat="server" 
+                                        ImageUrl="~/assets/images/sales/Stock.jpg" onclick="btnStores_Link_Click" Height="60" Width="60px"/>
+                                <%--Go to Sales--%>
+                                <asp:ImageButton ID="btnSales_Link" runat="server" 
+                                    ImageUrl="~/assets/images/sales/NewSales1.jpg" onclick="btnSales_Link_Click" ></asp:ImageButton>
+                                <%--Go to eAlert--%>
+                                <asp:ImageButton ID="btneAlert_Link" runat="server" 
+                                    ImageUrl="~/assets/images/sales/ealert.jpg" onclick="btneAlert_Link_Click"></asp:ImageButton>
+                                <%--Go to Payroll--%>
+                                <asp:ImageButton ID="btnePayroll_Link" runat="server" 
+                                    ImageUrl="~/assets/images/sales/epay.jpg" onclick="btnePayroll_Link_Click"></asp:ImageButton>
+                                <%--Go to Main Page--%>
+                                <%--<asp:ImageButton ID="btnModule_Home" runat="server" 
+                                    ImageUrl="~/assets/images/sales/m_home1.jpg" onclick="btnModule_Home_Click"></asp:ImageButton>--%>
+                            </li>
+                                <li class="dropdown">
+                                    <a href="#" class="dropdown-toggle waves-effect waves-button waves-classic" data-toggle="dropdown">
+                                    <asp:Label ID="lblUserNameDisp" runat="server" Text="" class="user-name"></asp:Label>
+                                    <span><i class="fa fa-angle-down"></i></span>
+                                     <asp:Image ID="EmpPhoto" runat="server" Width="40" Height="40" class="img-circle avatar" ImageUrl="assets/images/Login_user_photo/NoImage.gif"/>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-list" role="menu">
+                                        <%--<li role="presentation" class="divider"></li>--%>
+                                        <li role="presentation"><a href="<%= ResolveUrl("ChangePassword.aspx") %>"><i class="fa fa-user"></i>Change Password</a></li>
+                                        <%--<li role="presentation"><a href="<%= ResolveUrl("lock-screen.html") %>"><i class="fa fa-lock"></i>Lock screen</a></li>--%>
+                                        <li role="presentation" class="divider"></li>
+                                        <li role="presentation"><a href="<%= ResolveUrl("Default.aspx") %>"><i class="fa fa-sign-out m-r-xs"></i>Log out</a></li>
+                                    </ul>
+                                </li>
+                            </ul><!-- Nav -->
+                        </div><!-- Top Menu -->
+                    </div>
+                </div>
+            </div><!-- Navbar -->
+            <div class="page-sidebar sidebar horizontal-bar">
+                <div class="page-sidebar-inner">
+                    <ul class="menu accordion-menu">
+                        <li class="nav-heading"><span>Navigation</span></li>
+                        <li id="Link_DashBoard" runat="server"><a href="<%= ResolveUrl("Dashboard.aspx") %>"><span class="menu-icon icon-speedometer"></span><p>Dashboard</p></a>
+							
+						</li>
+                        <li class="droplink" runat="server" id="Link_Admin_Master"><a href="<%= ResolveUrl("master_forms/company.aspx") %>"><span class="menu-icon icon-layers"></span><p>Home</p><span class="arrow"></span></a>
+                            <ul class="sub-menu">
+                                <li id="Mnu_Company" runat="server"><a href="<%= ResolveUrl("admin_master_forms/company.aspx") %>">Company</a></li>
+                                <li id="Mnu_Location" runat="server"><a href="<%= ResolveUrl("admin_master_forms/locationMaster.aspx") %>">Location</a></li>
+                                <li id="Mnu_NewUser" runat="server"><a href="<%= ResolveUrl("admin_master_forms/MstNewUser.aspx") %>">New User</a></li>
+                                <li id="Mnu_UserRights" runat="server"><a href="<%= ResolveUrl("admin_master_forms/Company_UserRights.aspx") %>">User Rights</a></li>
+                                <li id="Mnu_Company_Module_Rights" runat="server"><a href="<%= ResolveUrl("admin_master_forms/Company_Module_Rights.aspx") %>">Module Rights</a></li>
+                                <li id="Mnu_Company_Module_MenuHead_Rights" runat="server"><a href="<%= ResolveUrl("admin_master_forms/Company_Module_MenuHead_Rights.aspx") %>">Menu Head Rights</a></li>
+                                <li id="Mnu_Module_Form_Rights" runat="server"><a href="<%= ResolveUrl("admin_master_forms/Company_Module_Form_Rights.aspx") %>">Module Form Rights</a></li>
+                                <li id="Mnu_User_Default_Page" runat="server"><a href="<%= ResolveUrl("admin_master_forms/User_Default_LoadPage.aspx") %>">User Default Page</a></li>
+                                <li id="Mnu_FinYear" runat="server"><a href="<%= ResolveUrl("admin_master_forms/finacialperiod.aspx") %>">Fin. Year</a></li>
+                                <li id="Mnu_NumberSetup" runat="server"><a href="<%= ResolveUrl("admin_master_forms/numberingsetup.aspx") %>">Number Setup</a></li>
+                                <li id="Mnu_AccessRights" runat="server"><a href="<%= ResolveUrl("admin_master_forms/Access_Rights.aspx") %>">Access Rights</a></li>
+                            </ul>
+                        </li>
+                        <li class="droplink" runat="server" id="Link_Master"><a href="#"><span class="menu-icon icon-layers"></span><p>Master</p><span class="arrow"></span></a>
+                            <ul class="sub-menu">
+                            
+                            <li id="Mnu_ItemMst" runat="server"><a href="<%= ResolveUrl("master_forms/ItemMain.aspx") %>">Item Master</a></li>
+                                 <li id="Li1" runat="server"><a href="<%= ResolveUrl("master_forms/ConsistItemMstMain.aspx") %>">Consist Item Master</a></li>
+                            <li id="Mnu_Supplier" runat="server"><a href="<%= ResolveUrl("master_forms/SupplierMaster_Main.aspx") %>">Supplier Master</a></li>
+                            <li id="Mnu_Employee" runat="server"><a href="<%= ResolveUrl("master_forms/Employee_Master.aspx") %>">Employee Master</a></li>
+                            <li id="Mnu_GSTMst" runat="server"><a href="<%= ResolveUrl("master_forms/GstMst.aspx") %>">GST Master</a></li>
+                            
+                            
+                               
+                              <%-- <li id="Mnu_ColorMst" runat="server"><a href="<%= ResolveUrl("master_forms/ColorMst.aspx") %>">Color Master</a></li>
+                               <li id="Mnu_Department" runat="server"><a href="<%= ResolveUrl("master_forms/department.aspx") %>">Department Master</a></li>
+                               
+                               
+                               <li id="Mnu_Customer" runat="server"><a href="<%= ResolveUrl("master_forms/CustomerMst.aspx") %>">Dispatch Party Master</a></li>
+                               
+                               <li id="Mnu_CountMst" runat="server"><a href="<%= ResolveUrl("master_forms/Count_Master.aspx") %>">Count Master</a></li>
+                               <li id="Mnu_StationMst" runat="server"><a href="<%= ResolveUrl("master_forms/Station_Master.aspx") %>">Station Master</a></li>
+                               <li id="Mnu_Transport" runat="server"><a href="<%= ResolveUrl("master_forms/Transporter_Main.aspx") %>">Transport Master</a></li>
+                               <li id="Mnu_AgentMst" runat="server"><a href="<%= ResolveUrl("master_forms/AgentMst.aspx") %>">Agent</a></li>
+                               <li id="Mnu_GoDown" runat="server"><a href="<%= ResolveUrl("master_forms/GoDown.aspx") %>">GoDown</a></li>
+                               <li id="Mnu_Stoppage" runat="server"><a href="<%= ResolveUrl("master_forms/StoppageMst.aspx") %>">Stoppage</a></li>
+                               
+                               <li id="Mnu_MachineMaster" runat="server"><a href="<%= ResolveUrl("master_forms/Machine_Master.aspx") %>">Machine Master</a></li>
+                              
+                               <li id="Mnu_ShiftMastre" runat="server"><a href="<%= ResolveUrl("master_forms/ShiftMain.aspx") %>">Shift Master</a></li>
+                               <li id="Mnu_KgConvEBRate" runat="server"><a href="<%= ResolveUrl("master_forms/KgConvEBRate.aspx") %>">Kg Conversion/EB Rate</a></li>
+                               <li id="Mnu_Waste" runat="server"><a href="<%= ResolveUrl("master_forms/WasteMst.aspx") %>">Waste Master</a></li>--%>
+                          
+                            </ul>
+                        </li>
+                        
+                       <li class="droplink" runat="server" id="Link_Transaction"><a href="#"><span class="menu-icon icon-grid"></span><p>Transaction</p><span class="arrow"></span></a>
+                       
+                        <ul class="sub-menu">
+                        
+                        <li id="Mnu_Inventry" runat="server"><a href="<%= ResolveUrl("Transaction/InvoiceMain.aspx") %>">Invoice Entry </a></li>
+                           
+                           
+                           <%--<li class="droplink" id="Link_Receipt" runat="server"><a href="#"><p>Cotton</p><span class="arrow"></span></a>
+                              <ul class="sub-menu">
+                                <li id="Mnu_CheeseEntry" runat="server"><a href="<%= ResolveUrl("Transaction/CottonInwards_Main.aspx") %>">Inward</a></li>
+                               <%-- <li id="Mnu_RawMaterial" runat="server"><a href="<%= ResolveUrl("Transaction/WeightList_Main.aspx") %>">Weight List</a></li>
+                                <li id="Mnu_Spares" runat="server"><a href="<%= ResolveUrl("Transaction/IssueEntry_Main.aspx") %>">Issue Entry</a></li>
+                                
+                              </ul>
+                           </li>--%>
+                 
+                          <%-- <li class="droplink" id="Link_Production" runat="server"><a href="#"><p>Production</p><span class="arrow"></span></a>
+                              <ul class="sub-menu">
+                               <li id="Mnu_Carding" runat="server"><a href="<%= ResolveUrl("Transaction/CardingEntry_Main.aspx") %>">Carding </a></li>
+                               <li id="Mnu_CardingApproval" runat="server"><a href="<%= ResolveUrl("Transaction/CardingApprovalMain.aspx") %>">Carding Approval</a></li>
+                               <li id="Mnu_Drawing" runat="server"><a href="<%= ResolveUrl("Transaction/DrawingEntry_Main.aspx") %>">Drawing </a></li>
+                               <li id="Mnu_DrawingApproval" runat="server"><a href="<%= ResolveUrl("Transaction/DrawingApprovalMain.aspx") %>">Drawing Approval</a></li>
+                               <li id="Mnu_OE" runat="server"><a href="<%= ResolveUrl("Transaction/OE_Main.aspx") %>">OE  </a></li>
+                               <li id="Mnu_OEApproval" runat="server"><a href="<%= ResolveUrl("Transaction/OEApprovalMain.aspx") %>">OE  Approval</a></li>
+                               <li id="Mnu_YarnProd" runat="server"><a href="<%= ResolveUrl("Transaction/Winding_Main.aspx") %>">Winding  </a></li>
+                               <li id="Mnu_WindApproval" runat="server"><a href="<%= ResolveUrl("Transaction/WindingEntryApprovalMain.aspx") %>">Winding  Approval</a></li>
+                               <li id="Mnu_Packing" runat="server"><a href="<%= ResolveUrl("Transaction/Packing_Main.aspx") %>">Packing  </a></li>
+                               <li id="Mnu_WasteDet" runat="server"><a href="<%= ResolveUrl("Transaction/Dispatch_Main.aspx") %>">Dispatch  </a></li>
+                              
+                              </ul>
+                              </li>--%>
+                           
+                           
+                        </ul>
+                       </li>
+                       
+                        <li class="droplink" runat="server" id="Link_RptStock"><a href="#"><span class="menu-icon fa fa-tree"></span><p>Report</p><span class="arrow"></span></a>
+                        <ul class="sub-menu">
+                        
+                        <li id="Rpt_Inventry" runat="server"><a href="<%= ResolveUrl("Reports/RptInventry.aspx") %>">Invoice Report</a></li>
+                       
+                        <%--  <li class="droplink" id="Link_DeliveryRpt" runat="server"><a href="#"><p>Delivery</p><span class="arrow"></span></a>
+                            <ul class="sub-menu">
+                             <li id="Rpt_CheeseDel" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_Del_Cheese.aspx") %>">Cheese Delivery</a></li>
+                             <li id="Rpt_RawMatDel" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_Del_Rawmaterial.aspx") %>">Raw Material Delivery</a></li>
+                             <li id="Rpt_SparesDel" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_Del_Spares.aspx") %>">Spares Delivery</a></li>
+                             <li id="Rpt_YarnDelivery" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_DeliveryYarn.aspx") %>">Yarn Delivery</a></li>
+                             <li id="Rpt_ServicesDel" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_Del_Services.aspx") %>">Services Delivery</a></li>
+                         
+                            </ul>
+                            </li>--%>
+                          <%-- <li class="droplink" id="Link_ProdRpt" runat="server"><a href="#"><p>Production</p><span class="arrow"></span></a>
+                            <ul class="sub-menu">
+                               <li id="Rpt_DetailCarding" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_DetailCarding.aspx") %>">Carding </a></li>
+                               <li id="Rpt_DetailDrawing" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_DetailDrawing.aspx") %>">Drawing </a></li>
+                               <li id="Rpt_DetailOE" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_DetailOE.aspx") %>">OE </a></li>
+                               <li id="Rpt_DetailWinding" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_DetailWinding.aspx") %>">WINDING </a></li>
+                               <li id="Rpt_DetailPacking" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_DetailsPacking.aspx") %>">Packing </a></li>
+                               <li id="Li1" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_DailyProd.aspx") %>">Daily Production </a></li>
+                             
+                            </ul>
+                           </li>--%>
+                         <%--  <li class="droplink" id="Link_StockRpt" runat="server"><a href="#"><p>Stock</p><span class="arrow"></span></a>
+                              <ul class="sub-menu">
+                               <li id="Rpt_CheeseStock" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_CheeseStock.aspx") %>">Cheese </a></li>
+                               <li id="Rpt_RawMatStock" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_RawMaterialStock.aspx") %>">Raw Material </a></li>
+                               <li id="Rpt_SparesStock" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_SparesStock.aspx") %>">Spares </a></li>
+                               <li id="Rpt_YarnStock" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_YarnStock.aspx") %>">Yarn </a></li>
+                             
+                             </ul>
+                           </li>--%>   
+                           <%--<li id="Rpt_EBConsume" runat="server"><a href="<%= ResolveUrl("Reports/Rpt_EBConsumption.aspx") %>">EB Consumption</a></li>--%>
+                          
+                        </ul>
+                        </li> 
+                         <%--<li class="droplink" runat="server" id="Link_RptPurchase"><a href="#"><span class="menu-icon fa fa-tree"></span><p>Purchase Report</p><span class="arrow"></span></a>
+                         </li>--%>
+                      </ul>  
+                </div><!-- Page Sidebar Inner -->
+            </div><!-- Page Sidebar -->
+            <div class="page-inner">
+                <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+                    <ContentTemplate>
+                        <!-- Content Page Code Start Area -->
+                        <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+                        
+                        </asp:ContentPlaceHolder>
+                        <!-- Content Page Code End Area -->
+                        <div class="page-footer">
+                            <div class="container">
+                                <p class="no-s"> <a href=""><img src="<%= ResolveUrl("assets/images/common/logo.png") %>" alt="SCOTO LOGO" width="110"/></a>  2017 &copy; Scoto Systec Pvt Ltd.</p>
+                            </div>
+                        </div>
+                    </ContentTemplate>
+                </asp:UpdatePanel>
+            </div><!-- Page Inner -->
+        </main><!-- Page Content -->
+        
+        <div class="cd-overlay"></div>
+	
+
+        <!-- Javascripts -->
+        <script src='<%= ResolveUrl("assets/plugins/jquery/jquery-2.1.3.min.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/plugins/jquery-ui/jquery-ui.min.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/plugins/pace-master/pace.min.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/plugins/jquery-blockui/jquery.blockui.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/plugins/bootstrap/js/bootstrap.min.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/plugins/jquery-slimscroll/jquery.slimscroll.min.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/plugins/switchery/switchery.min.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/plugins/uniform/jquery.uniform.min.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/plugins/classie/classie.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/plugins/waves/waves.min.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/plugins/3d-bold-navigation/js/main.js") %>'></script>
+        <script src="<%= ResolveUrl("assets/plugins/jquery-mockjax-master/jquery.mockjax.js") %>"></script>
+        <script src='<%= ResolveUrl("assets/plugins/moment/moment.js") %>'></script>        
+        <script src='<%= ResolveUrl("assets/plugins/datatables/js/jquery.datatables.min.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/plugins/x-editable/bootstrap3-editable/js/bootstrap-editable.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/js/modern.min.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/js/pages/table-data.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/plugins/select2/js/select2.min.js") %>'></script>
+        
+        <script src='<%= ResolveUrl("assets/js/pages/form-select2.js") %>'></script>
+        <%--<script src='<%= ResolveUrl("assets/plugins/toastr/toastr.min.js") %>'></script>
+        <script src='<%= ResolveUrl("assets/js/pages/notifications.js") %>'></script>--%>
+        
+        
+    
+
+    </form>
+    
+</body>
+</html>

@@ -1,0 +1,35 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+Trans_No	String	150	Enq00115_16
+Trans_Date	String	150	Trans_Date
+SuppCode	String	150	SuppCode
+SuppName	String	120	SuppName
+DeliveryDate	String	120	DeliveryDate
+TakenBy		String	120	TakenBy
+IssuedBy	String	120	IssuedBy
+PreferredBy	String	120	PreferredBy
+Remarks		String	120	Remarks
+TotalAmt	string	150	TotalAmt
+AddOrLess	String	120	AddOrLess
+NetAmt		String	120	NetAmt
+ItemCode	String	120	ItemCode
+ItemName	String	120	ItemName
+WarehouseCode	String	120	WarehouseCode
+WarehouseName	String	120	WarehouseName
+ZoneCode	String	120	ZoneCode
+ZoneName	String	120	ZoneName
+Qty		String	120	Qty
+Rate		String	120	Rate
+LineTotal	String	120	LineTotal
+
+
+
+
+
+
+
+

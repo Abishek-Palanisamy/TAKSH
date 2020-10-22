@@ -1,0 +1,32 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+Trans_No	String	150	Enq00115_16
+Trans_Date	String	150	Trans_Date
+ToUnit		String	150	ToUnit
+Remarks		String	120	Remarks
+TotalQty	String	120	TotalQty
+CheeseCode	String	120	CheeseCode
+CheeseName	String	120	CheeseName
+Qty		String	120	Qty
+AvlQty		String	120	AvlQty
+FromWarehouseCode	string	150	FromWarehouseCode
+FromWarehouseName	String	120	FromWarehouseName
+FromZoneCode	String	120	FromZoneCode
+FromZoneName	String	120	FromZoneName
+ToWarehouseCode	String	120	ToWarehouseCode
+ToWarehouseName	String	120	ToWarehouseName
+ToZoneCode	String	120	ToZoneCode
+ToZoneName	String	120	AvlBaleWt
+
+
+
+
+
+
+
+
+

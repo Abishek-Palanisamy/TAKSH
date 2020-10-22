@@ -1,0 +1,27 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+POReceiptNo	string	150	Enq00115_16
+POReceiptDate	DateTime	12/12/2010
+POReceiptType	string	150	FIFO
+SuppName	string	150	AARTHI
+InvNo		string	150	Enq00115_16
+InvDate		DateTime	12/12/2010
+DCNo		string	150	DC45678
+DCDate		DateTime	12/12/2010
+WarehouseName	string	100	ACCOUNTS
+Others		string	150	Others
+PurOrderNo	string	150	Enq00115_16
+PurOrderDate	DateTime	12/12/2010
+ItemCode	string	100	ssadadssda
+ItemName	string	100	ssadadssda
+ValuationType	string	100	FIFO
+UomCode		string	100	ssadadssda
+OrderQty	string	100	123
+ItemRate	string	100	123
+ReceivedQty	string	100	234
+ZoneName	string	100	ZN1
+BinName		string	100	BIN1

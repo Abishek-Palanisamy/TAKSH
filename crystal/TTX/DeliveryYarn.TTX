@@ -1,0 +1,32 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+Trans_No	String	150	Enq00115_16
+Trans_Date	String	150	Trans_Date
+ToUnit		String	150	ToUnit
+FromGoDownID	string	150	FromGoDownID
+FromGoDownName	String	120	FromGoDownName
+ToGoDownID	String	120	ToGoDownID
+ToGoDownName	String	120	ToGoDownName
+Remarks		String	120	Remarks
+TotNoOfBag	String	120	TotNoOfBag
+TotalAmount	String	120	TotalAmount
+LotNo		String	120	LotNo
+CountID		string	150	CountID
+CountName	String	120	CountName
+NoOfBag		String	120	NoOfBag
+AvlBag		String	120	AvlBag
+Rate		String	120	Rate
+LineTotal	String	120	LineTotal
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,24 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+MatStckTransNo	string	150	Enq00115_16
+MatStckTransDate	DateTime	12/12/2010
+FrmWarehouName	string	150	WN1
+ToWarehouName	string	150	WN1
+CstCentName	string	150	WN1
+Preparedby	string	150	ssadadssda
+Others		string	150	NotWorking
+ItemCode	string	100	ssadadssda
+ItemName	string	100	ssadadssda
+UomCode		string	100	ssadadssda
+ValueType	string	100	1234ssada
+FromZone	string	100	ZN1
+ToZone		string	100	ZN1
+FromBin		string	100	BN1
+ToBin		string	100	BN1
+TransferQty	string	100	1234
+Value		string	100	3456
+	

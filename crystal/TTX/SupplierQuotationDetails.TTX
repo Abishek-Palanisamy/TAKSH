@@ -1,0 +1,23 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	200	Address1
+Address2	String	200	Address2
+QuotationNo	String	100	123
+QuotationDate	DateTime	12/12/2010 10:00 AM
+SupplierCode	String	100	123SS	
+SupplierName	String	150	SupplierName
+SupplierQuNo	String	150	SUP133	
+SupplierQuDate	DateTime	12/12/2010 10:00 AM	
+ReferenceDocNo	String	100	123
+ReferenceDocDate	DateTime	12/12/2010 10:00 AM	
+PaymentTerms	String	100	123
+Paymentmode	String	100	123
+DeliveryDate	DateTime	12/12/2010 10:00 AM
+ItemCode	String	100	123SS
+ItemName	String	150	ItemName
+UomCode	String	100	123SS	
+Rate	number		12333
+
+

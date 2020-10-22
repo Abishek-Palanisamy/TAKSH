@@ -1,0 +1,5 @@
+Cus_Pur_Order_No	String	150	9037
+Cus_Pur_Order_Date	String	150	02/11/2016
+SupplierName		string	150	ABIRAMI TRADING COMPANEY
+NetAmount		number		4200.00
+AgentCommission		number		2345.45

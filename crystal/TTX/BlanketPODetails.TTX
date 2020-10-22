@@ -1,0 +1,24 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+BlanketPONo	string	150	Enq00115_16
+BlanketPODate	DateTime	12/12/2010
+SuppName	string	150	AARTHI
+SuppQtnNo	string	150	Enq00115_16
+SuppQtnDate	DateTime	12/12/2010
+DeliveryMode	string	150	DM1
+DeliveryAt	string	150	coimbatore
+PaymentMode	string	100	neft
+DeptName	string	150	ACCOUNTS
+PaymentTerms	string	150	cheque
+PurRequestNo	string	150	Enq00115_16
+PurRequestDate	DateTime	12/12/2010
+ItemCode	string	100	ssadadssda
+ItemName	string	100	ssadadssda
+UomCode		string	100	ssadadssda
+RequiredQty	string	100	123
+OrderQty	string	100	123
+Rate		string	100	234

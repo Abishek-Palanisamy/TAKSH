@@ -1,0 +1,18 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+MatReqNo	String	150	Enq00115_16
+MatReqDate	DateTime	12/12/2010
+WarehouseName	string	150	WN1
+DeptName	String	150	ACCOUNTS
+CostCenterName	string	200	Name1
+Preparedby	string	200	EName
+Others		string	200	AARTHI
+ItemCode	string	100	ssadadssda
+ItemName	string	100	ssadadssda
+UomCode		string	100	ssadadssda
+RequiredQty	string	100	1234
+RequiredDate	DateTime	12/12/2010

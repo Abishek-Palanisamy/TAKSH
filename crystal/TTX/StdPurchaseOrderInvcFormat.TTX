@@ -1,0 +1,41 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+StdPONo		string	150	Enq00115_16
+StdPODate	DateTime	12/12/2010
+SuppName	String	150	Enq00115_16
+SupAddr1	string	150	Address1,
+SupAddr2	string	150	Address2,
+SupAddr3	string	150	Address3,638673
+TinNo		string	100	24as
+CSTNo		string	100	24as
+SuppQtnNo	String	150	Enq00115_16
+SuppQtnDate	DateTime	12/12/2010
+DeliveryMode	string	150	AARTHICOACH
+DeliveryDate	DateTime	12/12/2010
+DeliveryAt	string	150	BUILDERS
+PaymentMode	string	150	NotWorking
+DeptName	string	150	WN1
+PaymentTerms	string	100	ssadadssda
+Description	string	100	ssadadssda
+Note		string	100	ssadadssda
+Others		string	100	1234
+Discount	string	100	3456
+TaxPer		string	100	3456
+TaxAmount	string	100	3456
+OtherCharge	string	100	3456
+NetAmount	string	100	3245
+PurRequestNo	string	100	Enq00115_16
+PurRequestDate	DateTime	12/12/2010
+ItemCode	string	100	ssadadssda
+ItemName	string	100	ssadadssda
+UomCode		string	100	ssadadssda
+RequiredQty	string	100	3456
+OrderQty	string	100	3456
+RequiredDate	DateTime	12/12/2010
+Rate		string	100	3456
+Remarks		string	100	ssadadssda
+LineTotal	string	100	3456

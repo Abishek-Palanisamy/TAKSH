@@ -1,0 +1,17 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+FromDate	String	150	12/02/2016
+ToDate	String	150	12/02/2016
+LotNo	String	150	123	
+VarietyCode	String	150	VarietyCode
+VarietyName	String	150	VarietyName
+ReceiptDate	String	140	12/02/2016
+NoofDays	String	120	2323
+NoofBale	String	150	2311
+InvoiceWeight	String	150	12333
+CurrentDate	String	150	12/02/2016
+

@@ -1,0 +1,12 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+BlanketPONo	string	150	Enq00115_16
+BlanketPODate	DateTime	12/12/2010
+ItemCode	string	100	ssadadssda
+ItemName	string	100	ssadadssda
+Qty		string	100	123
+DeliveryDate	DateTime	12/12/2010

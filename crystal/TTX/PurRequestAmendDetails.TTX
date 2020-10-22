@@ -1,0 +1,19 @@
+CompanyName	String	150	CompanyName
+LocationName	String	150	LocationName
+CompanyCode	String	150	CompanyCode
+LocationCode	String	150	LocationCode
+Address1	String	150	Address1
+Address2	String	150	Address2,638673
+PurRequestNo	String	150	Enq00115_16
+PurRequestDate	DateTime	12/12/2010
+AmendNo		String	150	PRA/00001/15-16
+AmendDate	DateTime	12/12/2010
+Amendby		string	200	EName
+Approvedby	string	200	AARTHI
+Others		string	200	COACH
+ItemCode	string	100	ssadadssda
+ItemName	string	100	ssadadssda
+UomCode		string	100	ssadadssda
+RequiredQty	string	100	1234
+RequiredDate	DateTime	12/12/2010
+AmendQty	string	100	23	
