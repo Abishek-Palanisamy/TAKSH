@@ -147,7 +147,7 @@ public partial class Transaction_Dispatch_Details : System.Web.UI.Page
             txtAddress.Text = Main_DT.Rows[0]["Address1"].ToString();
             txtMobile.Text = Main_DT.Rows[0]["MobileNo"].ToString();
             txtRemarks.Text = Main_DT.Rows[0]["Remarks"].ToString();
-            //txtSupplierName.SelectedValue = Main_DT.Rows[0]["PrepaidBy"].ToString().Trim();
+            //txtcustomername.SelectedValue = Main_DT.Rows[0]["PrepaidBy"].ToString().Trim();
             //ddlUnit.SelectedValue = Main_DT.Rows[0]["Unit"].ToString().Trim();
 
             txtVehicleNo.Text = Main_DT.Rows[0]["VehicleNo"].ToString();

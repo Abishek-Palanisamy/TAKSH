@@ -117,12 +117,12 @@
                                         </cc1:FilteredTextBoxExtender>
 							        </div>
 							        <div class="col-sm-8">
-					                    <asp:TextBox ID="txtTel_no" MaxLength="7" class="form-control" runat="server"></asp:TextBox>
-					                    <asp:RegularExpressionValidator ID="RegExpValdTelNo" Display="Dynamic" ValidationExpression="[0-9]{7}" runat="server" class="form_error" 
-                                            ControlToValidate="txtTel_no" ValidationGroup="Validate_Field" ErrorMessage="Tel.No length 7">
+					                    <asp:TextBox ID="txtpanno" MaxLength="7" class="form-control" runat="server"></asp:TextBox>
+					                    <asp:RegularExpressionValidator ID="RegExpValdPanNo" Display="Dynamic" ValidationExpression="[0-9]{7}" runat="server" class="form_error" 
+                                            ControlToValidate="txtpanno" ValidationGroup="Validate_Field" ErrorMessage="Tel.No length 7">
                                         </asp:RegularExpressionValidator>
                                         <cc1:FilteredTextBoxExtender ID="FilteredTextBoxExtender1" runat="server" FilterMode="ValidChars" FilterType="Custom,Numbers"
-                                            TargetControlID="txtTel_no" ValidChars="0123456789">
+                                            TargetControlID="txtpanno" ValidChars="0123456789">
                                         </cc1:FilteredTextBoxExtender>
 					                </div>
 					            </div>

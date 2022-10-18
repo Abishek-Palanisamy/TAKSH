@@ -134,7 +134,7 @@ public partial class Transaction_WeightList : System.Web.UI.Page
         //    //Insert Main Table
         //    query = "Insert Into GatePass_IN_Main(Ccode,Lcode,FinYearCode,FinYearVal,GP_IN_No,GP_IN_Date,Sale_Type,Type_Cust_Supp,CustomerID,CustomerName,Supp_Code,Supp_Name,Note,TotalAmt,UserID,UserName) Values('" + SessionCcode + "',";
         //    query = query + " '" + SessionLcode + "','" + SessionFinYearCode + "','" + SessionFinYearVal + "','" + txtTransNo.Text + "','" + txtDate.Text + "','" + RdpSalesType.SelectedValue + "','" + RdpType.SelectedValue + "','" + txtCustomerID.Value + "','" + txtCustomerName.Text + "',";
-        //    query = query + " '" + txtSupplierID.Value + "','" + txtSupplierName.Text + "',";
+        //    query = query + " '" + txtSupplierID.Value + "','" + txtcustomername.Text + "',";
         //    query = query + " '" + txtNote.Text + "','" + txtTotAmt.Text + "','" + SessionUserID + "','" + SessionUserName + "')";
         //    objdata.RptEmployeeMultipleDetails(query);
 

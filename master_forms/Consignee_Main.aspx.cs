@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Collections;
 using System.Configuration;
 using System.Data;
@@ -12,8 +11,7 @@ using System.Web.UI.WebControls;
 using System.Web.UI.WebControls.WebParts;
 using System.Xml.Linq;
 using Altius.BusinessAccessLayer.BALDataAccess;
-
-public partial class master_forms_SupplierMaster_Main : System.Web.UI.Page
+public partial class master_forms_ConsigneeMain : System.Web.UI.Page
 {
     BALDataAccess objdata = new BALDataAccess();
     TransactionNoGenerate CommonClass_Function = new TransactionNoGenerate();
@@ -35,38 +33,33 @@ public partial class master_forms_SupplierMaster_Main : System.Web.UI.Page
         SessionUserID = Session["UserId"].ToString();
         if (!IsPostBack)
         {
-            Page.Title = "ERP Module :: Supplier Master";
+            Page.Title = "ERP Module :: Consignee Master";
             HtmlGenericControl li = (HtmlGenericControl)(Page.Master.FindControl("Link_Master"));
             li.Attributes.Add("class", "droplink active open");
         }
-        
+
         Load_Data();
     }
-
- 
-
-  
     private void Load_Data()
     {
         string query = "";
         DataTable DT = new DataTable();
-        query = "Select SuppName,City,(Mobile_Code + '-' + MobileNo) as MobileNo_Join,TinNo,CstNo,SuppCode from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
+        query = "Select * from ConsigneeMst";
         DT = objdata.RptEmployeeMultipleDetails(query);
         Repeater1.DataSource = DT;
         Repeater1.DataBind();
-
     }
 
     protected void GridEditClick(object sender, CommandEventArgs e)
     {
-        //txtSupplierCode.Text = e.CommandName.ToString();
+        //txtCustomerCode.Text = e.CommandName.ToString();
         //btnSearch_Click(sender, e);
 
-        string Supplier_No = e.CommandName.ToString();
-        Session.Remove("SuppCode");
-        Session["SuppCode"] = Supplier_No;
-        Response.Redirect("supplier.aspx");
-  
+        string Consignee_Name = e.CommandName.ToString();
+        Session.Remove("Consignee");
+        Session["Consignee"] = Consignee_Name;
+        Response.Redirect("Consignee.aspx");
+
     }
     protected void GridDeleteClick(object sender, CommandEventArgs e)
     {
@@ -86,23 +79,24 @@ public partial class master_forms_SupplierMaster_Main : System.Web.UI.Page
 
 
         if (ErrFlag == false)
+        {
+            DataTable DT = new DataTable();
+            query = "Select * from ConsigneeMst where Consignee_Name='" + e.CommandName.ToString() + "'";
+            DT = objdata.RptEmployeeMultipleDetails(query);
+            if (DT.Rows.Count != 0)
             {
-                DataTable DT = new DataTable();
-                query = "Select * from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And SuppCode='" + e.CommandName.ToString() + "'";
-                DT = objdata.RptEmployeeMultipleDetails(query);
-                if (DT.Rows.Count != 0)
-                {
-                    query = "Delete from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And SuppCode='" + e.CommandName.ToString() + "'";
-                    objdata.RptEmployeeMultipleDetails(query);
-                    ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Supplier Details Deleted Successfully');", true);
-                    Load_Data();
-                    //Clear_All_Field();
-                }
-          }
+                query = "Delete from ConsigneeMst where Consignee_Name='" + e.CommandName.ToString() + "'";
+                objdata.RptEmployeeMultipleDetails(query);
+                ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Consignee Details Deleted Successfully');", true);
+                Load_Data();
+                //Clear_All_Field();
+            }
+        }
     }
     protected void btnAdd_Click(object sender, EventArgs e)
     {
-        Session.Remove("SuppCode");
-        Response.Redirect("supplier.aspx");
+        Session.Remove("Consignee");
+        Response.Redirect("Consignee.aspx");
     }
+
 }

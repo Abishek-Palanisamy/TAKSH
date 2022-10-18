@@ -69,51 +69,51 @@ public partial class Transaction_RawMaterial_Sub : System.Web.UI.Page
     protected void btnSearch_Click(object sender, EventArgs e)
     {
         //Search Gate_Pass_Out
-        string query = "";
-        DataTable Main_DT = new DataTable();
-        query = "Select * from RawMaterial where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And FinYearCode='" + SessionFinYearCode + "' And Trans_No='" + txtTransNo.Text + "'";
-        Main_DT = objdata.RptEmployeeMultipleDetails(query);
-        if (Main_DT.Rows.Count != 0)
-        {
-            txtTransNo.Text = Main_DT.Rows[0]["Trans_No"].ToString();
-            txtTransDate.Text = Main_DT.Rows[0]["Trans_Date"].ToString();
-            txtLotNo.Text = Main_DT.Rows[0]["LotNo"].ToString();
-            txtSupplierName.SelectedValue = Main_DT.Rows[0]["SuppCode"].ToString();
-            txtstationName.SelectedValue = Main_DT.Rows[0]["StationID"].ToString();
-            ddlGoDown.SelectedValue = Main_DT.Rows[0]["GoDownID"].ToString();
-            ddlVarietyName.SelectedValue = Main_DT.Rows[0]["VarietyID"].ToString();
-            txtTrash.Text = Main_DT.Rows[0]["Trash"].ToString();
-            txtOthers.Text = Main_DT.Rows[0]["Moisture"].ToString();
-            txtBaleNo.Text = Main_DT.Rows[0]["NoOfBale"].ToString();
-            txtCandyweight.Text = Main_DT.Rows[0]["CandyWeight"].ToString();
-            txtBaleWeight.Text = Main_DT.Rows[0]["BaleWeight"].ToString();
-            txtNetAmount.Text = Main_DT.Rows[0]["NetAmount"].ToString();
+        //string query = "";
+        //DataTable Main_DT = new DataTable();
+        //query = "Select * from RawMaterial where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And FinYearCode='" + SessionFinYearCode + "' And Trans_No='" + txtTransNo.Text + "'";
+        //Main_DT = objdata.RptEmployeeMultipleDetails(query);
+        //if (Main_DT.Rows.Count != 0)
+        //{
+        //    txtTransNo.Text = Main_DT.Rows[0]["Trans_No"].ToString();
+        //    txtTransDate.Text = Main_DT.Rows[0]["Trans_Date"].ToString();
+        //    txtLotNo.Text = Main_DT.Rows[0]["LotNo"].ToString();
+        //    txtcustomername.SelectedValue = Main_DT.Rows[0]["SuppCode"].ToString();
+        //    txtstationName.SelectedValue = Main_DT.Rows[0]["StationID"].ToString();
+        //    ddlGoDown.SelectedValue = Main_DT.Rows[0]["GoDownID"].ToString();
+        //    ddlVarietyName.SelectedValue = Main_DT.Rows[0]["VarietyID"].ToString();
+        //    txtTrash.Text = Main_DT.Rows[0]["Trash"].ToString();
+        //    txtOthers.Text = Main_DT.Rows[0]["Moisture"].ToString();
+        //    txtBaleNo.Text = Main_DT.Rows[0]["NoOfBale"].ToString();
+        //    txtCandyweight.Text = Main_DT.Rows[0]["CandyWeight"].ToString();
+        //    txtBaleWeight.Text = Main_DT.Rows[0]["BaleWeight"].ToString();
+        //    txtNetAmount.Text = Main_DT.Rows[0]["NetAmount"].ToString();
 
           
-            btnSave.Text = "Update";
-        }
-        else
-        {
+        //    btnSave.Text = "Update";
+        //}
+        //else
+        //{
 
-        }
+        //}
     }
 
 
     private void Load_Supplier()
     {
-        string query = "";
-        DataTable dtdsupp = new DataTable();
-        txtSupplierName.Items.Clear();
-        query = "Select *from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
-        dtdsupp = objdata.RptEmployeeMultipleDetails(query);
-        txtSupplierName.DataSource = dtdsupp;
-        DataRow dr = dtdsupp.NewRow();
-        dr["SuppName"] = "-Select-";
-        dr["SuppCode"] = "-Select-";
-        dtdsupp.Rows.InsertAt(dr, 0);
-        txtSupplierName.DataTextField = "SuppName";
-        txtSupplierName.DataValueField = "SuppCode";
-        txtSupplierName.DataBind();
+        //string query = "";
+        //DataTable dtdsupp = new DataTable();
+        //txtcustomername.Items.Clear();
+        //query = "Select *from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
+        //dtdsupp = objdata.RptEmployeeMultipleDetails(query);
+        //txtcustomername.DataSource = dtdsupp;
+        //DataRow dr = dtdsupp.NewRow();
+        //dr["SuppName"] = "-Select-";
+        //dr["SuppCode"] = "-Select-";
+        //dtdsupp.Rows.InsertAt(dr, 0);
+        //txtcustomername.DataTextField = "SuppName";
+        //txtcustomername.DataValueField = "SuppCode";
+        //txtcustomername.DataBind();
     }
 
     private void Load_Station()
@@ -233,15 +233,15 @@ public partial class Transaction_RawMaterial_Sub : System.Web.UI.Page
             }
 
             //Insert Main Table
-            query = "Insert Into RawMaterial(Ccode,Lcode,FinYearCode,FinYearVal,Trans_No,Trans_Date,SuppCode,SuppName,StationID,StationName,GoDownID,GoDownName,";
-            query = query + "LotNo,VarietyID,VarietyName,Trash,Moisture,NoOfBale,CandyWeight,BaleWeight,NetAmount,UserID,UserName) Values('" + SessionCcode + "',";
-            query = query + " '" + SessionLcode + "','" + SessionFinYearCode + "','" + SessionFinYearVal + "','" + txtTransNo.Text + "','" + txtTransDate.Text + "',";
-            query = query + " '" + txtSupplierName.SelectedValue + "','" + txtSupplierName.SelectedItem.Text + "','" + txtstationName.SelectedValue + "','" + txtstationName.SelectedItem.Text + "',";
-            query = query + " '" + ddlGoDown.SelectedValue + "','" + ddlGoDown.SelectedItem.Text + "','" + txtLotNo.Text + "',";
-            query = query + "'" + ddlVarietyName.SelectedValue + "','" + ddlVarietyName.SelectedItem.Text + "','" + txtTrash.Text + "',";
-            query = query + "'" + txtOthers.Text + "','" + txtBaleNo.Text + "','" + txtCandyweight.Text + "','" + txtBaleWeight.Text + "',";
-            query = query + " '" + txtNetAmount.Text + "','" + SessionUserID + "','" + SessionUserName + "')";
-            objdata.RptEmployeeMultipleDetails(query);
+            //query = "Insert Into RawMaterial(Ccode,Lcode,FinYearCode,FinYearVal,Trans_No,Trans_Date,SuppCode,SuppName,StationID,StationName,GoDownID,GoDownName,";
+            //query = query + "LotNo,VarietyID,VarietyName,Trash,Moisture,NoOfBale,CandyWeight,BaleWeight,NetAmount,UserID,UserName) Values('" + SessionCcode + "',";
+            //query = query + " '" + SessionLcode + "','" + SessionFinYearCode + "','" + SessionFinYearVal + "','" + txtTransNo.Text + "','" + txtTransDate.Text + "',";
+            //query = query + " '" + txtcustomername.SelectedValue + "','" + txtcustomername.SelectedItem.Text + "','" + txtstationName.SelectedValue + "','" + txtstationName.SelectedItem.Text + "',";
+            //query = query + " '" + ddlGoDown.SelectedValue + "','" + ddlGoDown.SelectedItem.Text + "','" + txtLotNo.Text + "',";
+            //query = query + "'" + ddlVarietyName.SelectedValue + "','" + ddlVarietyName.SelectedItem.Text + "','" + txtTrash.Text + "',";
+            //query = query + "'" + txtOthers.Text + "','" + txtBaleNo.Text + "','" + txtCandyweight.Text + "','" + txtBaleWeight.Text + "',";
+            //query = query + " '" + txtNetAmount.Text + "','" + SessionUserID + "','" + SessionUserName + "')";
+            //objdata.RptEmployeeMultipleDetails(query);
 
             
             if (SaveMode == "Insert")
@@ -322,7 +322,7 @@ public partial class Transaction_RawMaterial_Sub : System.Web.UI.Page
     {
         txtTransNo.Text = "";
         txtTransDate.Text = "";
-        txtSupplierName.SelectedValue = "-Select-";
+        //txtcustomername.SelectedValue = "-Select-";
         txtstationName.SelectedValue = "-Select-";
         ddlGoDown.SelectedValue = "-Select-";
         txtLotNo.Text = "";
@@ -361,15 +361,15 @@ public partial class Transaction_RawMaterial_Sub : System.Web.UI.Page
         }
 
         //Insert Into Cotton_Stock_Ledger_All
-        query = "Insert Into Cotton_Stock_Ledger_All(Ccode,Lcode,FinYearCode,FinYearVal,Trans_No,Trans_Date,Trans_Date_Str,";
-        query = query + " Trans_Type,LotNo,ItemCode,ItemName,Add_Qty,Add_Value,Add_Bale,Minus_Qty,Minus_Value,Minus_Bale,GoDownID,GoDownName,";
-        query = query + " SuppCode,SuppName,UserID,UserName) Values('" + SessionCcode + "','" + SessionLcode + "',";
-        query = query + " '" + SessionFinYearCode + "','" + SessionFinYearVal + "','" + txtTransNo.Text + "','" + transDate.ToString("yyyy/MM/dd") + "','" + txtTransDate.Text + "',";
-        query = query + " 'RAW MATERIAL RECEIPT','" + txtLotNo.Text + "','" + ddlVarietyName.SelectedValue + "','" + ddlVarietyName.SelectedItem.Text + "','" + txtBaleWeight.Text + "',";
-        query = query + " '" + txtNetAmount.Text + "','" + txtBaleNo.Text + "','0.0','0.0','0.0','" + ddlGoDown.SelectedValue + "','" + ddlGoDown.SelectedItem.Text + "',";
-        query = query + " '" + txtSupplierName.SelectedValue + "','" + txtSupplierName.SelectedItem.Text + "',";
-        query = query + " '" + SessionUserID + "','" + SessionUserName + "')";
-        objdata.RptEmployeeMultipleDetails(query);
+        //query = "Insert Into Cotton_Stock_Ledger_All(Ccode,Lcode,FinYearCode,FinYearVal,Trans_No,Trans_Date,Trans_Date_Str,";
+        //query = query + " Trans_Type,LotNo,ItemCode,ItemName,Add_Qty,Add_Value,Add_Bale,Minus_Qty,Minus_Value,Minus_Bale,GoDownID,GoDownName,";
+        //query = query + " SuppCode,SuppName,UserID,UserName) Values('" + SessionCcode + "','" + SessionLcode + "',";
+        //query = query + " '" + SessionFinYearCode + "','" + SessionFinYearVal + "','" + txtTransNo.Text + "','" + transDate.ToString("yyyy/MM/dd") + "','" + txtTransDate.Text + "',";
+        //query = query + " 'RAW MATERIAL RECEIPT','" + txtLotNo.Text + "','" + ddlVarietyName.SelectedValue + "','" + ddlVarietyName.SelectedItem.Text + "','" + txtBaleWeight.Text + "',";
+        //query = query + " '" + txtNetAmount.Text + "','" + txtBaleNo.Text + "','0.0','0.0','0.0','" + ddlGoDown.SelectedValue + "','" + ddlGoDown.SelectedItem.Text + "',";
+        //query = query + " '" + txtcustomername.SelectedValue + "','" + txtcustomername.SelectedItem.Text + "',";
+        //query = query + " '" + SessionUserID + "','" + SessionUserName + "')";
+        //objdata.RptEmployeeMultipleDetails(query);
 
     }
 }

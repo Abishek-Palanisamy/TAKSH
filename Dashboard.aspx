@@ -19,7 +19,7 @@
 </div>
 <div id="main-wrapper" class="container">
     <div class="row">
-        <div class="col-sm-6"><!-- Station And Vendor Wise Purchase Start -->
+        <div class="col-sm-6" runat="server" visible="false"><!-- Station And Vendor Wise Purchase Start -->
             <div class="panel panel-white">
                 <div class="panel-heading">
                     <h4 class="panel-title">Station And Vendor Wise Purchase</h4>  
@@ -80,7 +80,7 @@
             </div>
         </div><!-- col-sm-6 --><!-- Station And Vendor Wise Purchase End -->
         
-        <div class="col-sm-6"><!-- Cotton Varieties Wise Issue Start -->
+        <div class="col-sm-6" runat="server" visible="false"><!-- Cotton Varieties Wise Issue Start -->
             <div class="panel panel-white">
                 <div class="panel-heading">
                     <h4 class="panel-title">Varieties And Vendor Wise Issue</h4>  
@@ -143,7 +143,7 @@
     </div><!-- Row -->
     
     <div class="row">
-        <div class="col-sm-6"><!-- Varieties Wise Current Stock Start -->
+        <div class="col-sm-6" runat="server" visible="false"><!-- Varieties Wise Current Stock Start -->
             <div class="panel panel-white">
                 <div class="panel-heading">
                     <h4 class="panel-title">Varieties Wise Current Stock</h4>  
@@ -168,7 +168,7 @@
             </div>
         </div><!-- col-sm-6 --><!-- Varieties Wise Current Stock End -->
         
-        <div class="col-sm-6"><!-- Agent Wise Purchase Start -->
+        <div class="col-sm-6" runat="server" visible="false"><!-- Agent Wise Purchase Start -->
             <div class="panel panel-white">
                 <div class="panel-heading">
                     <h4 class="panel-title">Agent Wise Purchase</h4>  

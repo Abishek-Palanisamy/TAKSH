@@ -52,7 +52,7 @@ public partial class master_forms_ItemMain : System.Web.UI.Page
 
     protected void GridEditClick(object sender, CommandEventArgs e)
     {
-        //txtSupplierCode.Text = e.CommandName.ToString();
+        //txtCustomerCode.Text = e.CommandName.ToString();
         //btnSearch_Click(sender, e);
 
         string Item_No = e.CommandName.ToString();

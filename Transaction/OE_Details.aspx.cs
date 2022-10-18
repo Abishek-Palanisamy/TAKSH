@@ -76,7 +76,7 @@ public partial class Transaction_OE_Details : System.Web.UI.Page
     //    ddlCount.Items.Clear();
     //    query = "Select * from MstEmployee where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
     //    dtdsupp = objdata.RptEmployeeMultipleDetails(query);
-    //    txtSupplierName.DataSource = dtdsupp;
+    //    txtcustomername.DataSource = dtdsupp;
     //    DataRow dr = dtdsupp.NewRow();
     //    dr["EmpName"] = "-Select-";
     //    dr["EmpCode"] = "-Select-";
@@ -124,19 +124,19 @@ public partial class Transaction_OE_Details : System.Web.UI.Page
     }
     private void Load_Supplier()
     {
-        string query = "";
-        DataTable dtdsupp = new DataTable();
-        txtSupplierName.Items.Clear();
-        query = "Select * from MstEmployee where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
-        dtdsupp = objdata.RptEmployeeMultipleDetails(query);
-        txtSupplierName.DataSource = dtdsupp;
-        DataRow dr = dtdsupp.NewRow();
-        dr["EmpName"] = "-Select-";
-        dr["EmpCode"] = "-Select-";
-        dtdsupp.Rows.InsertAt(dr, 0);
-        txtSupplierName.DataTextField = "EmpName";
-        txtSupplierName.DataValueField = "EmpCode";
-        txtSupplierName.DataBind();
+        //string query = "";
+        //DataTable dtdsupp = new DataTable();
+        //txtcustomername.Items.Clear();
+        //query = "Select * from MstEmployee where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
+        //dtdsupp = objdata.RptEmployeeMultipleDetails(query);
+        //txtcustomername.DataSource = dtdsupp;
+        //DataRow dr = dtdsupp.NewRow();
+        //dr["EmpName"] = "-Select-";
+        //dr["EmpCode"] = "-Select-";
+        //dtdsupp.Rows.InsertAt(dr, 0);
+        //txtcustomername.DataTextField = "EmpName";
+        //txtcustomername.DataValueField = "EmpCode";
+        //txtcustomername.DataBind();
     }
     //private void Load_Count()
     //{
@@ -196,7 +196,7 @@ public partial class Transaction_OE_Details : System.Web.UI.Page
         if (Main_DT.Rows.Count != 0)
         {
             txtDate.Text = Main_DT.Rows[0]["Trans_Date"].ToString();
-            txtSupplierName.SelectedValue = Main_DT.Rows[0]["SupervisorName"].ToString().Trim();
+            //txtcustomername.SelectedValue = Main_DT.Rows[0]["SupervisorName"].ToString().Trim();
             ddlShift.Text = Main_DT.Rows[0]["ShiftName"].ToString();
             //ddlYarnLotNo.SelectedValue = Main_DT.Rows[0]["LotNo"].ToString().Trim();
             //txtSilver.Text = Main_DT.Rows[0]["SliverWaste"].ToString();
@@ -599,10 +599,10 @@ public partial class Transaction_OE_Details : System.Web.UI.Page
             }
 
             //Insert Main Table
-            query = "Insert Into OE_Main(Ccode,Lcode,FinYearCode,FinYearVal,Trans_No,Trans_Date,ShiftName,SupervisorName,UserID,UserName,Status,Unit,Color) Values('" + SessionCcode + "',";
-            query = query + " '" + SessionLcode + "','" + SessionFinYearCode + "','" + SessionFinYearVal + "','" + txtReceiptNo.Text + "','" + txtDate.Text + "','" + ddlShift.SelectedItem.Text + "','" + txtSupplierName.SelectedValue + "',";
-            query = query + " '" + SessionUserID + "','" + SessionUserName + "','0','" + ddlUnit.SelectedItem.Text + "','0')";
-            objdata.RptEmployeeMultipleDetails(query);
+            //query = "Insert Into OE_Main(Ccode,Lcode,FinYearCode,FinYearVal,Trans_No,Trans_Date,ShiftName,SupervisorName,UserID,UserName,Status,Unit,Color) Values('" + SessionCcode + "',";
+            //query = query + " '" + SessionLcode + "','" + SessionFinYearCode + "','" + SessionFinYearVal + "','" + txtReceiptNo.Text + "','" + txtDate.Text + "','" + ddlShift.SelectedItem.Text + "','" + txtcustomername.SelectedValue + "',";
+            //query = query + " '" + SessionUserID + "','" + SessionUserName + "','0','" + ddlUnit.SelectedItem.Text + "','0')";
+            //objdata.RptEmployeeMultipleDetails(query);
 
             DataTable dt = new DataTable();
             dt = (DataTable)ViewState["ItemTable"];
@@ -644,14 +644,14 @@ public partial class Transaction_OE_Details : System.Web.UI.Page
     }
     protected void btnCancel_Click(object sender, EventArgs e)
     {
-        txtReceiptNo.Text = ""; txtDate.Text = "";
-        ddlShift.SelectedValue = "-Select-";
-        txtSupplierName.SelectedValue = "-Select-";
-        ddlUnit.SelectedValue = "-Select-";
-        Initial_Data_Referesh();
+        //txtReceiptNo.Text = ""; txtDate.Text = "";
+        //ddlShift.SelectedValue = "-Select-";
+        //txtcustomername.SelectedValue = "-Select-";
+        //ddlUnit.SelectedValue = "-Select-";
+        //Initial_Data_Referesh();
 
-        btnSave.Text = "Save";
-        Session.Remove("Trans_No");
+        //btnSave.Text = "Save";
+        //Session.Remove("Trans_No");
     }
 
 

@@ -104,19 +104,19 @@ public partial class Transaction_WindingEntryNew : System.Web.UI.Page
     }
     private void Load_Supplier()
     {
-        string query = "";
-        DataTable dtdsupp = new DataTable();
-        txtSupplierName.Items.Clear();
-        query = "Select * from MstEmployee where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
-        dtdsupp = objdata.RptEmployeeMultipleDetails(query);
-        txtSupplierName.DataSource = dtdsupp;
-        DataRow dr = dtdsupp.NewRow();
-        dr["EmpName"] = "-Select-";
-        dr["EmpCode"] = "-Select-";
-        dtdsupp.Rows.InsertAt(dr, 0);
-        txtSupplierName.DataTextField = "EmpName";
-        txtSupplierName.DataValueField = "EmpCode";
-        txtSupplierName.DataBind();
+        //string query = "";
+        //DataTable dtdsupp = new DataTable();
+        //txtSupplierName.Items.Clear();
+        //query = "Select * from MstEmployee where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
+        //dtdsupp = objdata.RptEmployeeMultipleDetails(query);
+        //txtSupplierName.DataSource = dtdsupp;
+        //DataRow dr = dtdsupp.NewRow();
+        //dr["EmpName"] = "-Select-";
+        //dr["EmpCode"] = "-Select-";
+        //dtdsupp.Rows.InsertAt(dr, 0);
+        //txtSupplierName.DataTextField = "EmpName";
+        //txtSupplierName.DataValueField = "EmpCode";
+        //txtSupplierName.DataBind();
     }
     private void Load_GoDown()
     {
@@ -234,11 +234,11 @@ public partial class Transaction_WindingEntryNew : System.Web.UI.Page
             ErrFlag = true;
             ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Select any one GoDown..');", true);
         }
-        else if ((txtSupplierName.SelectedValue == "") || (txtSupplierName.SelectedValue == "-Select-"))
-        {
-            ErrFlag = true;
-            ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Select any one Prepared By..');", true);
-        }
+        //else if ((txtSupplierName.SelectedValue == "") || (txtSupplierName.SelectedValue == "-Select-"))
+        //{
+        //    ErrFlag = true;
+        //    ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Select any one Prepared By..');", true);
+        //}
         DT_Check = (DataTable)ViewState["ItemTable"];
         if (DT_Check.Rows.Count == 0)
         {
@@ -278,11 +278,11 @@ public partial class Transaction_WindingEntryNew : System.Web.UI.Page
             }
 
             //Insert Main Table
-            query = "Insert into Winding_Main(Ccode,Lcode,FinYearCode,FinYearVal,Trans_No,Trans_Date,";
-            query = query + "Shift,PrepaidBy,ToGoDownID,ToGoDownName,Status,UserID,UserName)Values('" + SessionCcode + "','" + SessionLcode + "',";
-            query = query + "'" + SessionFinYearCode + "','" + SessionFinYearVal + "','" + txtReceiptNo.Text + "','" + txtDate.Text + "','" + ddlShift.SelectedItem.Text + "',";
-            query = query + "'" + txtSupplierName.SelectedValue + "','" + ddlGodown.SelectedValue + "','" + ddlGodown.SelectedItem.Text + "','0','admin','admin')";
-            objdata.RptEmployeeMultipleDetails(query);
+            //query = "Insert into Winding_Main(Ccode,Lcode,FinYearCode,FinYearVal,Trans_No,Trans_Date,";
+            //query = query + "Shift,PrepaidBy,ToGoDownID,ToGoDownName,Status,UserID,UserName)Values('" + SessionCcode + "','" + SessionLcode + "',";
+            //query = query + "'" + SessionFinYearCode + "','" + SessionFinYearVal + "','" + txtReceiptNo.Text + "','" + txtDate.Text + "','" + ddlShift.SelectedItem.Text + "',";
+            //query = query + "'" + txtSupplierName.SelectedValue + "','" + ddlGodown.SelectedValue + "','" + ddlGodown.SelectedItem.Text + "','0','admin','admin')";
+            //objdata.RptEmployeeMultipleDetails(query);
 
             dtd1 = (DataTable)ViewState["ItemTable"];
             for (int i = 0; i < dtd1.Rows.Count; i++)
@@ -533,7 +533,7 @@ public partial class Transaction_WindingEntryNew : System.Web.UI.Page
             txtDate.Text = Main_DT.Rows[0]["Trans_Date"].ToString();
             ddlGodown.SelectedValue = Main_DT.Rows[0]["ToGoDownID"].ToString();
             ddlShift.Text = Main_DT.Rows[0]["Shift"].ToString();
-            txtSupplierName.Text = Main_DT.Rows[0]["PrepaidBy"].ToString().Trim();
+            //txtSupplierName.Text = Main_DT.Rows[0]["PrepaidBy"].ToString().Trim();
 
             DataTable dt = new DataTable();
             query = "Select MachineCode,MachineName,CountID,CountName,Side,LotNo,DrumFrom,DrumTo,DrumAllot,Unit,MainCount,DrumSpeed,DoffCone,ConeWeight,Production,Utilization,Efficiency,HardWaste,(Reason) as Remarks from Winding_Sub where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And FinYearCode='" + SessionFinYearCode + "' And Trans_No='" + txtReceiptNo.Text + "'";

@@ -1,0 +1,50 @@
+Job_No				String	100		TLS0101
+Invoice_Date		String	100		22-01-2022
+Invoice_No			String	100		TLS2223000102
+Due_Date			String	100		24-01-2022
+Customer_Name		String	100		Chettinad Studios
+Address				String	100		1024-B, Madurai Road
+City				String	100		Patharakudi 630307
+Place_of_Supply		String	100		Karaikudi
+State				String	100		Tamil Nadu
+GST_No				String	100		33AHVPB2890D1ZE
+PAN_No				String	100		AHVPB2890D 
+Cust_Inv_No			String	100		6748392934
+Consignee			String	100		Trans Orient Singapore Pte Ltd
+Inco_Terms			String	100		Prepaid
+Shipping_Mode		String	100		Air
+Commodity			String	100		Provisional Items
+BL_AWB_No			String	100		7039416/27.12.2021
+MBL_AWB_Date		String	100		31-Dec-21
+Carrier				String	100		Hyundai
+SB_No				String	100		93804
+SB_No_Date			String	100		12/01/2022
+Packages			String	100		987
+Volume				String	100		10989
+Net_Weight			String	100		2000.00
+Gross_Weight		String	100		Kattupalli, Chennai
+Vessel_Voy			String	100		Singapore
+No_of_Container		String	100		3
+Container_No		String	100		DFSU1111189/20'FT
+Loading_Port		String	100		Kattupalli, Chennai
+Destination			String	100		Singapore
+Shipment_Scope		String	100		CHA
+Remarks				String	100		Seal
+Item_Name			String	100		Environmental Compliance Charges 
+HSN_Code			String	100		996521
+Currency			String	100		USD
+Amount				String	100		425
+Exchange_Rate		String	100		76.28
+Tax_Type			String	100		E
+Non_GST_Exempt_Value	String	100		324190
+Taxable_value		String	100		1000000.00
+GST_Type			String	100		0.0
+CGST				String	100		9.00
+CGST_Amount			String	100		29171.71
+SGST				String	100		9.00
+SGST_Amount			String	100		29171.71
+IGST				String	100		0.00
+IGST_Amount			String	100		0.00
+Total_GST			String	100		0.00
+Net_Amount			String	100		32419
+	

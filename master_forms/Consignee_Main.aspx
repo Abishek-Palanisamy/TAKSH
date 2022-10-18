@@ -1,10 +1,8 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MainPage.master" AutoEventWireup="true" CodeFile="SupplierMaster_Main.aspx.cs" Inherits="master_forms_SupplierMaster_Main" %>
+﻿<%@ Page Language="C#" MasterPageFile="~/MainPage.master" AutoEventWireup="true" CodeFile="Consignee_Main.aspx.cs" Inherits="master_forms_ConsigneeMain" Title="Untitled Page" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
-
-    
  <script src='<%= ResolveUrl("../assets/js/master_list_jquery.min.js") %>'></script>
 <script src='<%= ResolveUrl("../assets/js/master_list_jquery-ui.min.js") %>'></script>
 <link href="<%= ResolveUrl("../assets/css/master_list_jquery-ui.css") %>" rel="stylesheet" type="text/css"/>
@@ -53,7 +51,7 @@
     <ContentTemplate>
 <div class="page-breadcrumb">
                     <ol class="breadcrumb container">
-                   <h4><li class="active">Supplier Master</li>
+                   <h4><li class="active">Consignee Master</li>
                        <h4>
                        </h4>
                         <h4>
@@ -70,7 +68,7 @@
 			
 			 <div class="panel panel-primary">
 				<div class="panel-heading clearfix">
-					<h4 class="panel-title">Supplier Master</h4>
+					<h4 class="panel-title">Consignee Master</h4>
 				</div>
 		    </div>
 				
@@ -90,29 +88,27 @@
                                     <table id="example" class="display table">
                                         <thead>
                                             <tr>
-                                                <th>Supplier Name</th>
-                                                <th>City</th>
-                                                <th>Mobile No</th>
-                                                <th>Tin No</th>
-                                                <%--<th>CST No</th>--%>
+                                                <th>Consignee Name</th>
+                                                <th>Address</th>
+                                                <th>Phone Number</th>
                                                 <th>Mode</th>
                                             </tr>
                                         </thead>
                                 </HeaderTemplate>
                                 <ItemTemplate>
                                     <tr>
-                                        <td><%# Eval("SuppName")%></td>
-                                        <td><%# Eval("City")%></td>
-                                        <td><%# Eval("MobileNo_Join")%></td>
-                                        <td><%# Eval("TinNo")%></td>
-                                        <%--<td><%# Eval("CstNo")%></td>--%>
+                                         <td><%# Eval("Consignee_Name")%></td>
+                                        <td><%# Eval("Address")%></td>
+                                          <td><%# Eval("Mobile_No")%></td>
+                                        
+                                       
                                         <td>
                                             <asp:LinkButton ID="btnEditGrid" class="btn btn-success btn-sm fa fa-pencil"  runat="server" 
-                                                Text="" OnCommand="GridEditClick" CommandArgument="Edit" CommandName='<%# Eval("SuppCode")%>'>
+                                                Text="" OnCommand="GridEditClick" CommandArgument="Edit" CommandName='<%# Eval("Consignee_Name")%>'>
                                             </asp:LinkButton>
                                             <asp:LinkButton ID="btnDeleteGrid" class="btn btn-danger btn-sm fa fa-trash-o"  runat="server"
-                                                Text="" OnCommand="GridDeleteClick" CommandArgument="Delete" CommandName='<%# Eval("SuppCode")%>' 
-                                                CausesValidation="true" OnClientClick="return confirm('Are you sure you want to delete this supplier details?');">
+                                                Text="" OnCommand="GridDeleteClick" CommandArgument="Delete" CommandName='<%# Eval("Consignee_Name")%>' 
+                                                CausesValidation="true" OnClientClick="return confirm('Are you sure you want to delete this Consignee details?');">
                                             </asp:LinkButton>
                                         </td>
                                     </tr>

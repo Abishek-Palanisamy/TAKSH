@@ -66,17 +66,17 @@ public partial class Transaction_Packing_Details : System.Web.UI.Page
     {
         string query = "";
         DataTable dtdsupp = new DataTable();
-        txtSupplierName.Items.Clear();
+        txtcustomername.Items.Clear();
         query = "Select * from MstEmployee where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
         dtdsupp = objdata.RptEmployeeMultipleDetails(query);
-        txtSupplierName.DataSource = dtdsupp;
+        txtcustomername.DataSource = dtdsupp;
         DataRow dr = dtdsupp.NewRow();
         dr["EmpName"] = "-Select-";
         dr["EmpCode"] = "-Select-";
         dtdsupp.Rows.InsertAt(dr, 0);
-        txtSupplierName.DataTextField = "EmpName";
-        txtSupplierName.DataValueField = "EmpCode";
-        txtSupplierName.DataBind();
+        txtcustomername.DataTextField = "EmpName";
+        txtcustomername.DataValueField = "EmpCode";
+        txtcustomername.DataBind();
     }
     private void Load_GoDown()
     {
@@ -174,7 +174,7 @@ public partial class Transaction_Packing_Details : System.Web.UI.Page
             ddlGodown.SelectedValue = Main_DT.Rows[0]["GoDownID"].ToString();
             ddlShift.SelectedValue = Main_DT.Rows[0]["Shift"].ToString();
             txtRemarks.Text = Main_DT.Rows[0]["Reason"].ToString();
-            txtSupplierName.SelectedValue = Main_DT.Rows[0]["PrepaidBy"].ToString().Trim();
+            txtcustomername.SelectedValue = Main_DT.Rows[0]["PrepaidBy"].ToString().Trim();
             ddlUnit.SelectedValue = Main_DT.Rows[0]["Unit"].ToString().Trim();
 
             string Names = Main_DT.Rows[0]["PrepaidBy"].ToString().Trim();
@@ -299,7 +299,7 @@ public partial class Transaction_Packing_Details : System.Web.UI.Page
 
             //Insert Main Table
             query = "Insert Into Packing_Main(Ccode,Lcode,FinYearCode,FinYearVal,Trans_No,Trans_Date,Unit,Shift,PrepaidBy,GoDownID,GoDownName,Reason,UserID,UserName,Status) Values('" + SessionCcode + "',";
-            query = query + " '" + SessionLcode + "','" + SessionFinYearCode + "','" + SessionFinYearVal + "','" + txtReceiptNo.Text + "','" + txtDate.Text + "','" + ddlUnit.SelectedItem.Text + "','" + ddlShift.SelectedItem.Text + "','" + txtSupplierName.SelectedItem.Text + "',";
+            query = query + " '" + SessionLcode + "','" + SessionFinYearCode + "','" + SessionFinYearVal + "','" + txtReceiptNo.Text + "','" + txtDate.Text + "','" + ddlUnit.SelectedItem.Text + "','" + ddlShift.SelectedItem.Text + "','" + txtcustomername.SelectedItem.Text + "',";
             query = query + " '" + ddlGodown.SelectedValue + "','" + ddlGodown.SelectedItem.Text + "','" + txtRemarks.Text + "','" + SessionUserID + "','" + SessionUserName + "','0')";
             objdata.RptEmployeeMultipleDetails(query);
 

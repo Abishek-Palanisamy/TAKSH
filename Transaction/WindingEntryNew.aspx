@@ -111,9 +111,9 @@
 				
 			<div class="form-group col-md-4">
 			    <label for="exampleInputName">Prepared By</label>
-					<asp:DropDownList ID="txtSupplierName" runat="server" class="js-states form-control">
+					<asp:DropDownList ID="txtcustomername" runat="server" class="js-states form-control">
                     </asp:DropDownList>  
-                    <asp:RequiredFieldValidator ControlToValidate="txtSupplierName" Display="Dynamic" InitialValue="-Select-" ValidationGroup="Validate_Field" class="form_error" ID="RequiredFieldValidator6" runat="server" EnableClientScript="true" ErrorMessage="This field is required.">
+                    <asp:RequiredFieldValidator ControlToValidate="txtcustomername" Display="Dynamic" InitialValue="-Select-" ValidationGroup="Validate_Field" class="form_error" ID="RequiredFieldValidator6" runat="server" EnableClientScript="true" ErrorMessage="This field is required.">
                     </asp:RequiredFieldValidator>
 			   </div>
 			   <div class="form-group col-md-4">

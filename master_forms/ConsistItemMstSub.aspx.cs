@@ -180,7 +180,7 @@ public partial class master_forms_ItemSub : System.Web.UI.Page
         txtItemCode.Text = ""; txtItemName.Text = ""; txtDescription.Text = "";
         txtAmount.Text = ""; txtHsn.Text = ""; txtqty.Text = "";
 
-        //txtTel_no.Text = ""; txtMobile_no.Text = ""; txttin_no.Text = ""; txtcst_no.Text = ""; txtMail_Id.Text = "";
+        //txtpanno.Text = ""; txtMobile_no.Text = ""; txttin_no.Text = ""; txtcst_no.Text = ""; txtMail_Id.Text = "";
         //txtdescription.Text = "";
         //txtStdCode.Text = ""; txtMblCode.Text = "+91";
         btnSave.Text = "Save";

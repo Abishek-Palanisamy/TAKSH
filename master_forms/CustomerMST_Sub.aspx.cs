@@ -13,7 +13,7 @@ using System.Web.UI.WebControls.WebParts;
 using System.Xml.Linq;
 using Altius.BusinessAccessLayer.BALDataAccess;
 
-public partial class master_forms_supplier : System.Web.UI.Page
+public partial class master_forms_Customer : System.Web.UI.Page
 {
     BALDataAccess objdata = new BALDataAccess();
     TransactionNoGenerate CommonClass_Function = new TransactionNoGenerate();
@@ -37,99 +37,125 @@ public partial class master_forms_supplier : System.Web.UI.Page
 
         if (!IsPostBack)
         {
-            Page.Title = "ERP Module :: Supplier Master";
+            Page.Title = "ERP Module :: Customer Master";
             HtmlGenericControl li = (HtmlGenericControl)(Page.Master.FindControl("Link_Master"));
             li.Attributes.Add("class", "droplink active open");
 
-            Load_RandomID();
-            if (Session["SuppCode"] == null)
+            Load_State();
+
+            if (Session["CustomerName"] == null)
             {
                 SessionSupplierCode = "";
             }
             else
             {
 
-                SessionSupplierCode = Session["SuppCode"].ToString();
-                txtSupplierCode.Text = SessionSupplierCode.ToString();
+                SessionSupplierCode = Session["CustomerName"].ToString();
+                txtcustomername.Text = SessionSupplierCode.ToString();
                 btnSearch_Click(sender, e);
             }
         }
-        
-    //    Load_Data();
+
+           
     }
 
-    private void Load_RandomID()
+    private void Load_State()
     {
-        string query = "";
-        DataTable DT = new DataTable();
-        string DeptCode = "";
-        Decimal DeptCode_Dec = 0;
-        query = "Select MAX(CAST(SuppCode AS int)) AS SuppCode from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
-        DT = objdata.RptEmployeeMultipleDetails(query);
-
-        if (DT.Rows.Count != 0)
+        try
         {
-            DeptCode = DT.Rows[0]["SuppCode"].ToString();
-            if (DeptCode != "")
-            {
-                DeptCode_Dec = Convert.ToDecimal(DeptCode) + 1;
-            }
-            else
-            {
-                DeptCode_Dec = 1;
-            }
+            string SSQL = "";
+            DataTable DT = new DataTable();
+            DataRow dr = null;
 
-            txtSupplierCode.Text = DeptCode_Dec.ToString();
+            SSQL = "Select State from MstState ";
+
+            DT = objdata.RptEmployeeMultipleDetails(SSQL);
+
+            ddlstate.DataSource = DT;
+
+            dr = DT.NewRow();
+            dr["State"] = "-Select-";
+
+            DT.Rows.InsertAt(dr, 0);
+
+            ddlstate.DataValueField = "State";
+            ddlstate.DataTextField = "State";
+            ddlstate.DataBind();
 
         }
-        else
+        catch (Exception ex)
         {
-            txtSupplierCode.Text = "1";
+
         }
     }
+
+        ////private void Load_RandomID()
+        ////{
+        ////    string query = "";
+        ////    DataTable DT = new DataTable();
+        ////    string DeptCode = "";
+        ////    Decimal DeptCode_Dec = 0;
+        ////    query = "Select MAX(CAST(SuppCode AS int)) AS SuppCode from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
+        ////    DT = objdata.RptEmployeeMultipleDetails(query);
+
+        ////    if (DT.Rows.Count != 0)
+        ////    {
+        ////        DeptCode = DT.Rows[0]["SuppCode"].ToString();
+        ////        if (DeptCode != "")
+        ////        {
+        ////            DeptCode_Dec = Convert.ToDecimal(DeptCode) + 1;
+        ////        }
+        ////        else
+        ////        {
+        ////            DeptCode_Dec = 1;
+        ////        }
+
+        ////        txtSupplierCode.Text = DeptCode_Dec.ToString();
+
+        ////    }
+        ////    else
+        ////    {
+        ////        txtSupplierCode.Text = "1";
+        ////    }
+        ////}
 
     protected void btnSave_Click(object sender, EventArgs e)
     {
         string query = "";
         DataTable DT = new DataTable();
         string SaveMode = "Insert";
-        
+
         //User Rights Check Start
         bool ErrFlag = false;
-        bool Rights_Check = false;
-        //if (btnSave.Text == "Update")
-        //{
-        //    Rights_Check = CommonClass_Function.ModifyRights_Check(SessionCcode, SessionLcode, SessionUserID, "3", "5", "Supplier Master");
-        //    if (Rights_Check == false)
-        //    {
-        //        ErrFlag = true;
-        //        ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('You do not have Rights to Modify Supplier Details...');", true);
-        //    }
-        //}
-        //else
-        //{
-        //    Rights_Check = CommonClass_Function.AddRights_Check(SessionCcode, SessionLcode, SessionUserID, "3", "5", "Supplier Master");
-        //    if (Rights_Check == false)
-        //    {
-        //        ErrFlag = true;
-        //        ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('You do not have Rights to Adding New Supplier...');", true);
-        //    }
-        //}
-        //User Rights Check End
 
-        
+        if (txtcustomername.Text == "")
+        {
+            ErrFlag = true;
+            ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "window", "SaveMsgAlert('Enter the Customer Name...');", true);
+        }
+        else if (txtAddress.Text == "")
+        {
+            ErrFlag = true;
+            ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "window", "SaveMsgAlert('Enter the Address Details...');", true);
+        }
+        else if (txtcity.Text == "")
+        {
+            ErrFlag = true;
+            ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "window", "SaveMsgAlert('Enter the City Details...');", true);
+        }
+
 
 
         if (!ErrFlag)
         {
-            query = "Select * from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And SuppCode='" + txtSupplierCode.Text + "'";
+            query = "Select * from Customer where Customer_Name='" + txtcustomername.Text + "'";
             DT = objdata.RptEmployeeMultipleDetails(query);
             if (DT.Rows.Count != 0)
             {
                 if (btnSave.Text == "Update")
                 {
                     SaveMode = "Update";
-                    query = "Delete from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And SuppCode='" + txtSupplierCode.Text + "'";
+                    query = "Delete from Customer where Customer_Name='" + txtcustomername.Text + "'";
                     objdata.RptEmployeeMultipleDetails(query);
                 }
                 else
@@ -139,96 +165,80 @@ public partial class master_forms_supplier : System.Web.UI.Page
             }
             if (SaveMode != "Error")
             {
-                int ActiveMode = 0;
-                if (RdpActiveMode.SelectedValue == "1")
-                {
-                    ActiveMode = 1;
-                }
-                else
-                {
-                    ActiveMode = 2;
-                }
+                //int ActiveMode = 0;
+                //if (RdpActiveMode.SelectedValue == "1")
+                //{
+                //    ActiveMode = 1;
+                //}
+                //else
+                //{
+                //    ActiveMode = 2;
+                //}
                 //Insert Compnay Details
-                query = "Insert Into MstSupplier(Ccode,Lcode,SuppCode,SuppName,ActiveMode,Address1,Address2,City,Pincode,State,";
-                query = query + " Country,Std_Code,TelNo,Mobile_Code,MobileNo,TinNo,CstNo,MailID,Description,UserID,UserName) Values ('" + SessionCcode + "',";
-                query = query + " '" + SessionLcode + "','" + txtSupplierCode.Text + "','" + txtSupplierName.Text + "','" + ActiveMode + "',";
-                query = query + "'" + txtAddress1.Text + "','" + txtAddress2.Text + "','" + txtCity.Text + "','" + txtPincode.Text + "',";
-                query = query + "'" + txtState.Text + "','" + txtCountry.Text + "','" + txtStdCode.Text + "','" + txtTel_no.Text + "','" + txtMblCode.Text + "','" + txtMobile_no.Text + "',";
-                query = query + "'" + txtGstCode.Text + "','" + txtStateCode.Text + "','" + txtMail_Id.Text + "','" + txtdescription.Text + "',";
-                query = query + "'" + SessionUserID + "','" + SessionUserName + "')";
+                query = "Insert Into Customer(Customer_Name,Address,City,Pincode,State,";
+                query = query + " Country,Pan_No,Gst_No,Ccode,Lcode) Values ('" + txtcustomername.Text + "',";
+                query = query + " '" + txtAddress.Text + "','" + txtcity.Text + "',";
+                query = query + "'" + txtPincode.Text + "','" + ddlstate.SelectedItem.Text + "','" + ddlcountry.SelectedItem.Text + "','" + txtpanno.Text + "',";
+                query = query + "'" + txtgstno.Text + "','"+SessionCcode+"','"+SessionLcode+"')";
                 objdata.RptEmployeeMultipleDetails(query);
 
                 if (SaveMode == "Insert")
                 {
-                    ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Supplier Details Saved Successfully');", true);
+                    ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Customer Details Saved Successfully');", true);
                 }
                 else
                 {
-                    ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Supplier Details Updated Successfully');", true);
+                    ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Customer Details Updated Successfully');", true);
                 }
 
                 //Load_Data();
                 Clear_All_Field();
                 btnSave.Text = "Save";
-                txtSupplierCode.Enabled = true;
+
             }
             else
             {
-                ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Supplier Details Already Exisits');", true);
+                ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Customer Details Already Exisits');", true);
             }
         }
 
-        Response.Redirect("SupplierMaster_Main.aspx");
+        Response.Redirect("CustomerMST_Main.aspx");
 
     }
 
-    protected void btnCancel_Click(object sender, EventArgs e)
+    protected void btnClear_Click(object sender, EventArgs e)
     {
         Clear_All_Field();
     }
+    protected void btnCancel_Click(object sender, EventArgs e)
+    {
+        Response.Redirect("CustomerMST_Main.aspx");
+    }
     private void Clear_All_Field()
     {
-        txtSupplierCode.Text = ""; txtSupplierName.Text = ""; RdpActiveMode.SelectedValue = "1"; txtAddress1.Text = "";
-        txtAddress2.Text = ""; txtCity.Text = ""; txtPincode.Text = ""; txtState.Text = ""; txtCountry.Text = "";
-        txtTel_no.Text = ""; txtMobile_no.Text = ""; txtGstCode.Text = ""; txtStateCode.Text = ""; txtMail_Id.Text = "";
-        txtdescription.Text = "";
-        txtStdCode.Text = ""; txtMblCode.Text = "+91";
+        txtcustomername.Text = ""; txtAddress.Text = "";
+        txtcity.Text = ""; txtPincode.Text = ""; ddlstate.SelectedItem.Text = ""; ddlcountry.SelectedItem.Text = "";
+        txtpanno.Text = ""; txtgstno.Text = "";
         btnSave.Text = "Save";
-        txtSupplierCode.Enabled = true;
-        Load_RandomID();
-        //txtState.SelectedValue = "1";
-        //txtCountry.SelectedValue = "1";
-    }
+     }
 
     protected void btnSearch_Click(object sender, EventArgs e)
     {
         string query = "";
         DataTable DT = new DataTable();
-        query = "Select * from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And SuppCode='" + txtSupplierCode.Text + "'";
+        query = "Select * from Customer where Customer_Name='" + txtcustomername.Text + "'";
         DT = objdata.RptEmployeeMultipleDetails(query);
         if (DT.Rows.Count != 0)
         {
-            //txtSupplierCode.Text = DT.Rows[0]["SuppCode"].ToString();
-            txtSupplierName.Text = DT.Rows[0]["SuppName"].ToString();
-            RdpActiveMode.SelectedValue = DT.Rows[0]["ActiveMode"].ToString();
-            txtAddress1.Text = DT.Rows[0]["Address1"].ToString();
-            txtAddress2.Text = DT.Rows[0]["Address2"].ToString();
-            txtCity.Text = DT.Rows[0]["City"].ToString();
+            txtcustomername.Text = DT.Rows[0]["Customer_Name"].ToString();
+            txtAddress.Text = DT.Rows[0]["Address"].ToString();
+            txtcity.Text = DT.Rows[0]["City"].ToString();
             txtPincode.Text = DT.Rows[0]["Pincode"].ToString();
-            txtState.Text = DT.Rows[0]["State"].ToString();
-            txtCountry.Text = DT.Rows[0]["Country"].ToString();
-            txtStdCode.Text = DT.Rows[0]["Std_Code"].ToString();
-            txtTel_no.Text = DT.Rows[0]["TelNo"].ToString();
-            txtMblCode.Text = DT.Rows[0]["Mobile_Code"].ToString();
-            txtMobile_no.Text = DT.Rows[0]["MobileNo"].ToString();
-            txtGstCode.Text = DT.Rows[0]["TinNo"].ToString();
-            txtStateCode.Text = DT.Rows[0]["CstNo"].ToString();
-            txtMail_Id.Text = DT.Rows[0]["MailID"].ToString();
-            txtdescription.Text = DT.Rows[0]["Description"].ToString();
-
-
-            txtSup_Code_Hide.Text = "";
-            txtSupplierCode.Enabled = false;
+            ddlstate.SelectedItem.Text = DT.Rows[0]["State"].ToString();
+            ddlcountry.SelectedItem.Text = DT.Rows[0]["Country"].ToString();
+            txtpanno.Text = DT.Rows[0]["PAN_No"].ToString();
+            txtgstno.Text = DT.Rows[0]["GST_No"].ToString();
+            
             btnSave.Text = "Update";
         }
         else
@@ -237,22 +247,18 @@ public partial class master_forms_supplier : System.Web.UI.Page
         }
     }
 
-    //private void Load_Data()
-    //{
-    //    string query = "";
-    //    DataTable DT = new DataTable();
-    //    query = "Select SuppName,City,(Mobile_Code + '-' + MobileNo) as MobileNo_Join,TinNo,CstNo,SuppCode from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
-    //    DT = objdata.RptEmployeeMultipleDetails(query);
-    //    Repeater1.DataSource = DT;
-    //    Repeater1.DataBind();
+    ////private void Load_Data()
+    ////{
+    ////    string query = "";
+    ////    DataTable DT = new DataTable();
+    ////    query = "Select SuppName,City,(Mobile_Code + '-' + MobileNo) as MobileNo_Join,TinNo,CstNo,SuppCode from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
+    ////    DT = objdata.RptEmployeeMultipleDetails(query);
+    ////    Repeater1.DataSource = DT;
+    ////    Repeater1.DataBind();
 
-    //}
+    ////}
 
-    protected void GridEditClick(object sender, CommandEventArgs e)
-    {
-        txtSupplierCode.Text = e.CommandName.ToString();
-        btnSearch_Click(sender, e);
-    }
+   
     protected void GridDeleteClick(object sender, CommandEventArgs e)
     {
         string query = "";
@@ -335,7 +341,7 @@ public partial class master_forms_supplier : System.Web.UI.Page
 
             //}
 
-           
+
             //DataTable DTPurReturnMain = new DataTable();
             //query = "select Supp_Code,Supp_Name from Purc_Return_Main where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' and Supp_Code='" + e.CommandName.ToString() + "'";
             //DTPurReturnMain = objdata.RptEmployeeMultipleDetails(query);
@@ -345,7 +351,7 @@ public partial class master_forms_supplier : System.Web.UI.Page
             //    ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Supplier Available in Purchase Return');", true);
 
             //}
-           
+
             //DataTable DTStdPurchaseOrder = new DataTable();
             //query = "select Supp_Code,Supp_Name from Std_Purchase_Order_Main where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' and Supp_Code='" + e.CommandName.ToString() + "'";
             //DTStdPurchaseOrder = objdata.RptEmployeeMultipleDetails(query);
@@ -356,7 +362,7 @@ public partial class master_forms_supplier : System.Web.UI.Page
 
             //}
 
-          
+
 
 
             //DataTable DTStdPurchaseOrderMain = new DataTable();
@@ -416,13 +422,13 @@ public partial class master_forms_supplier : System.Web.UI.Page
             if (ErrFlag == true)
             {
                 DataTable DT = new DataTable();
-                query = "Select * from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And SuppCode='" + e.CommandName.ToString() + "'";
+                query = "Select * from Customer where Customer_Name='" + e.CommandName.ToString() + "'";
                 DT = objdata.RptEmployeeMultipleDetails(query);
                 if (DT.Rows.Count != 0)
                 {
-                    query = "Delete from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And SuppCode='" + e.CommandName.ToString() + "'";
+                    query = "Delete from Customer Customer_Name='" + e.CommandName.ToString() + "'";
                     objdata.RptEmployeeMultipleDetails(query);
-                    ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Supplier Details Deleted Successfully');", true);
+                    ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Customer Details Deleted Successfully');", true);
                     //Load_Data();
                     Clear_All_Field();
                 }
@@ -430,3 +436,4 @@ public partial class master_forms_supplier : System.Web.UI.Page
         }
     }
 }
+

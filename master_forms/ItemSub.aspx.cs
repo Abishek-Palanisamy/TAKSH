@@ -40,21 +40,23 @@ public partial class master_forms_ItemSub : System.Web.UI.Page
             li.Attributes.Add("class", "droplink active open");
 
             //Load_RandomID();
-            if (Session["ItemCode"] == null)
+            if (Session["ItemName"] == null)
             {
                 SessionSupplierCode = "";
             }
             else
             {
 
-                SessionSupplierCode = Session["ItemCode"].ToString();
-                txtItemCode.Text = SessionSupplierCode.ToString();
+                SessionSupplierCode = Session["ItemName"].ToString();
+                txtItemName.Text = SessionSupplierCode.ToString();
                 btnSearch_Click(sender, e);
             }
         }
 
         //    Load_Data();
     }
+
+    
     private void Load_RandomID()
     {
         string query = "";
@@ -76,13 +78,13 @@ public partial class master_forms_ItemSub : System.Web.UI.Page
                 DeptCode_Dec = 1;
             }
 
-            txtItemCode.Text = DeptCode_Dec.ToString();
+            //txtItemCode.Text = DeptCode_Dec.ToString();
 
         }
-        else
-        {
-            txtItemCode.Text = "1";
-        }
+        //else
+        //{
+        //    txtItemCode.Text = "1";
+        //}
     }
 
     protected void btnSave_Click(object sender, EventArgs e)
@@ -93,17 +95,17 @@ public partial class master_forms_ItemSub : System.Web.UI.Page
 
         //User Rights Check Start
         bool ErrFlag = false;
-        bool Rights_Check = false;
-        if (txtItemCode.Text == "")
-        {
-            ErrFlag = true;
-            ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Enter the Item Code...');", true);
-        }
-        else if (txtItemName.Text == "")
+        //bool Rights_Check = false;
+        if (txtItemName.Text == "")
         {
             ErrFlag = true;
             ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Enter the Item Name...');", true);
         }
+        //else if (txtItemCode.Text == "")
+        //{
+        //    ErrFlag = true;
+        //    ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Enter the Item Code...');", true);
+        //}
         //else
         //{
         //    Rights_Check = CommonClass_Function.AddRights_Check(SessionCcode, SessionLcode, SessionUserID, "3", "5", "Supplier Master");
@@ -120,14 +122,14 @@ public partial class master_forms_ItemSub : System.Web.UI.Page
 
         if (!ErrFlag)
         {
-            query = "Select * from ItemMaster where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And ItemCode='" + txtItemCode.Text + "'";
+            query = "Select * from MstItem where Item_Name='" + txtItemName.Text + "'";
             DT = objdata.RptEmployeeMultipleDetails(query);
             if (DT.Rows.Count != 0)
             {
                 if (btnSave.Text == "Update")
                 {
                     SaveMode = "Update";
-                    query = "Delete from ItemMaster where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And ItemCode='" + txtItemCode.Text + "'";
+                    query = "Delete from MstItem where Item_Name='" + txtItemName.Text + "'";
                     objdata.RptEmployeeMultipleDetails(query);
                 }
                 else
@@ -137,13 +139,11 @@ public partial class master_forms_ItemSub : System.Web.UI.Page
             }
             if (SaveMode != "Error")
             {
-                int ActiveMode = 0;
-              
-                //Insert Compnay Details
-                query = "Insert Into ItemMaster(Ccode,Lcode,ItemCode,ItemName,Description,ItemQty,Amount,HSNcode)";
-                query = query + " Values ('" + SessionCcode + "',";
-                query = query + "'" + SessionLcode + "','" + txtItemCode.Text + "','" + txtItemName.Text + "','" + txtDescription.Text + "',";
-                query = query + "'"+txtqty.Text+"','" + txtAmount.Text + "','" + txtHsn.Text + "')";
+                
+                query = "Insert Into MstItem(Item_Name,HSN_code,Ccode,Lcode)";
+                query = query + " Values ('" + txtItemName.Text + "',";
+                query = query +"'"+ txtHsn.Text + "',";
+                query = query + "'" + SessionCcode + "','" + SessionLcode + "')";
                 objdata.RptEmployeeMultipleDetails(query);
 
                 if (SaveMode == "Insert")
@@ -155,14 +155,13 @@ public partial class master_forms_ItemSub : System.Web.UI.Page
                     ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Item Details Updated Successfully');", true);
                 }
 
-                //Load_Data();
-                Clear_All_Field();
+                
                 btnSave.Text = "Save";
-                txtItemCode.Enabled = true;
             }
+                
             else
             {
-                ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Item Details Already Exisits');", true);
+                ScriptManager.RegisterStartupScript(this.Page, this.GetType(),"script", "SaveMsgAlert('Item Details Already Exisits');", true);
             }
         }
 
@@ -172,41 +171,36 @@ public partial class master_forms_ItemSub : System.Web.UI.Page
 
     protected void btnCancel_Click(object sender, EventArgs e)
     {
+        //Clear_All_Field();
+        Response.Redirect("ItemMain.aspx");
+    }
+
+    protected void btnClear_Click(object sender, EventArgs e)
+    {
         Clear_All_Field();
+        
     }
     private void Clear_All_Field()
     {
-        txtItemCode.Text = ""; txtItemName.Text = ""; txtDescription.Text = "";
-        txtAmount.Text = ""; txtHsn.Text = ""; txtqty.Text = "";
-
-        //txtTel_no.Text = ""; txtMobile_no.Text = ""; txttin_no.Text = ""; txtcst_no.Text = ""; txtMail_Id.Text = "";
-        //txtdescription.Text = "";
-        //txtStdCode.Text = ""; txtMblCode.Text = "+91";
+       
+        txtItemName.Text = "";
+        txtHsn.Text = "";
+        
         btnSave.Text = "Save";
-        txtItemCode.Enabled = true;
-        //Load_RandomID();
-        //txtState.SelectedValue = "1";
-        //txtCountry.SelectedValue = "1";
+        
     }
 
     protected void btnSearch_Click(object sender, EventArgs e)
     {
         string query = "";
         DataTable DT = new DataTable();
-        query = "Select * from ItemMaster where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And ItemCode='" + txtItemCode.Text + "'";
+        query = "Select * from MstItem where  Item_Name='" + txtItemName.Text + "'";
         DT = objdata.RptEmployeeMultipleDetails(query);
         if (DT.Rows.Count != 0)
         {
-            //txtItemCode.Text = DT.Rows[0]["SuppCode"].ToString();
-            txtItemName.Text = DT.Rows[0]["ItemName"].ToString();
-            //RdpActiveMode.SelectedValue = DT.Rows[0]["ActiveMode"].ToString();
-            txtDescription.Text = DT.Rows[0]["Description"].ToString();
-            txtqty.Text = DT.Rows[0]["ItemQty"].ToString();
-            txtAmount.Text = DT.Rows[0]["Amount"].ToString();
-            txtHsn.Text = DT.Rows[0]["HSNcode"].ToString();
             
-            txtSup_Code_Hide.Text = "";
-            txtItemCode.Enabled = false;
+            txtItemName.Text = DT.Rows[0]["Item_Name"].ToString();
+            txtHsn.Text = DT.Rows[0]["HSN_Code"].ToString();
             btnSave.Text = "Update";
         }
         else
@@ -228,7 +222,7 @@ public partial class master_forms_ItemSub : System.Web.UI.Page
 
     protected void GridEditClick(object sender, CommandEventArgs e)
     {
-        txtItemCode.Text = e.CommandName.ToString();
+        txtItemName.Text = e.CommandName.ToString();
         btnSearch_Click(sender, e);
     }
     protected void GridDeleteClick(object sender, CommandEventArgs e)

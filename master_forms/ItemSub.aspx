@@ -47,14 +47,14 @@
 				<div class="panel-body">
 					<div class="col-md-12">
 					    <div class="row">
-					        <div class="form-group col-md-4">
+					       <%-- <div class="form-group col-md-4">
 					            <label for="exampleInputName">Item Code <span class="mandatory">*</span></label>
 					            <asp:TextBox ID="txtItemCode" MaxLength="30" class="form-control" runat="server" Style="text-transform: uppercase" ></asp:TextBox>
 					            <cc1:FilteredTextBoxExtender ID="FilteredTextBoxExtender13" runat="server" FilterType="Numbers, UppercaseLetters, LowercaseLetters, Custom" TargetControlID="txtItemCode" ValidChars=", "/>
                                 <asp:TextBox ID="txtSup_Code_Hide" class="form-control" runat="server" Visible="false"></asp:TextBox>
                                 <asp:RequiredFieldValidator ControlToValidate="txtItemCode" ValidationGroup="Validate_Field" class="form_error" ID="validate1" runat="server" EnableClientScript="true" ErrorMessage="This field is required.">
                                 </asp:RequiredFieldValidator>					            
-					        </div>
+					        </div>--%>
 					        
 					       
 					        <div class="form-group col-md-4">
@@ -63,30 +63,34 @@
                                 <asp:RequiredFieldValidator ControlToValidate="txtItemName" ValidationGroup="Validate_Field" class="form_error" ID="RequiredFieldValidator1" runat="server" EnableClientScript="true" ErrorMessage="This field is required.">
                                 </asp:RequiredFieldValidator>
                                 <cc1:FilteredTextBoxExtender ID="FilteredTextBoxExtender3" runat="server" FilterType="Numbers, UppercaseLetters, LowercaseLetters, Custom" TargetControlID="txtItemName" ValidChars=", "/>
-
 					        </div>
-					        <div class="form-group col-md-4">
-					            <label for="exampleInputName">Description <span class="mandatory">*</span></label>
+                             <div class="form-group col-md-4">
+					            <label for="exampleInputName">HSN CODE </label>
+                                <asp:TextBox ID="txtHsn" class="form-control" runat="server"></asp:TextBox>
+					        </div>
+					    </div>
+					        <%--<div class="form-group col-md-4">
+					            <label for="exampleInputName">Deschttp://localhost:4990/master_forms/ItemSub.aspxhttp://localhost:4990/master_forms/ItemSub.aspxhttp://localhost:4990/master_forms/ItemSub.aspx <span class="mandatory">*</span></label>
 					            <asp:TextBox ID="txtDescription" class="form-control" runat="server"></asp:TextBox>
-					        </div>
+					        </div>--%>
 					      				        
 					    </div>
-					    <div class="row">
+					    <%--<div class="row">
                              <div class="form-group col-md-4">
 					            <label for="exampleInputName">Type Of Quantity <span class="mandatory">*</span></label>
 					            <asp:TextBox ID="txtqty" class="form-control" runat="server"></asp:TextBox>
                                  <asp:RequiredFieldValidator ControlToValidate="txtqty" ValidationGroup="Validate_Field" class="form_error" ID="RequiredFieldValidator2" runat="server" EnableClientScript="true" ErrorMessage="This field is required.">
                                 </asp:RequiredFieldValidator>
                                 <cc1:FilteredTextBoxExtender ID="FilteredTextBoxExtender1" runat="server" FilterType="UppercaseLetters, LowercaseLetters, Custom" TargetControlID="txtqty" ValidChars="/"/>
-					        </div>
-					    <div class="form-group col-md-4">
+					        </div>--%>
+					   <%-- <div class="form-group col-md-4">
 					            <label for="exampleInputName">Amount</label>
 					            <asp:TextBox ID="txtAmount" class="form-control" runat="server"></asp:TextBox>
-					        </div>
-					        <div class="form-group col-md-4">
+					        </div>--%>
+					       <%-- <div class="form-group col-md-4">
 					            <label for="exampleInputName">HSN CODE </label>
                                 <asp:TextBox ID="txtHsn" class="form-control" runat="server"></asp:TextBox>
-					        </div>
+					        </div>--%>
 					    </div>
 					</div>
 					
@@ -98,12 +102,13 @@
 					                <asp:Button ID="btnSave" class="btn btn-success"  runat="server" Text="Save" ValidationGroup="Validate_Field" OnClick="btnSave_Click"/>
                                     <%--<asp:Button ID="Button1" class="btn btn-primary" data-toggle="modal" data-target=".bs-example-modal-lg" runat="server" Text="View" />--%>
                                     <asp:Button ID="btnCancel" class="btn btn-danger" runat="server" Text="Cancel" OnClick="btnCancel_Click"/>
+                                    <asp:Button ID="btnclear" class="btn btn-success" runat="server" Text="Clear" OnClick="btnClear_Click" />
                                 </div>
 					        </div>
 					    </div>
 					</div>
 					<!-- Button end -->
-					<div class="form-group row"></div>
+				<%--	<div class="form-group row"></div>--%>
 					<!-- table start -->
 					<%--<div class="col-md-12">
 					    <div class="row">
@@ -152,7 +157,7 @@
 			</div><!-- panel white end -->
 		    </div><!-- col-9 end -->
 		    
-		     <!-- Dashboard start -->
+		    <%-- <!-- Dashboard start -->
 		     <div class="col-lg-3 col-md-6">
                             <div class="panel panel-white" style="height: 100%;">
                                 <div class="panel-heading">
@@ -186,14 +191,12 @@
                             </div>
                             
                         </div> 
-		    <!-- Dashboard End -->
-		    
-		    <div class="col-md-2"></div>  
+		    <!-- Dashboard End ----%>&nbsp;<div class="col-md-2"></div>  
             
       
          
       </div><!-- col 12 end -->
-  </div><!-- row end -->
- </div><!-- main-wrapper end -->
+  <%--</div>--%><!-- row end -->
+ <%--</div>--%><!-- main-wrapper end -->
 </asp:Content>
 

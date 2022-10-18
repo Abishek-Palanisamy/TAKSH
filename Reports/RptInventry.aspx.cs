@@ -38,12 +38,12 @@ public partial class Reports_RptInventry : System.Web.UI.Page
         SessionFinYearVal = Session["FinYear"].ToString();
         if (!IsPostBack)
         {
-            Page.Title = "ERP Module :: CottonInward Report";
+            Page.Title = "ERP Module :: Invoice Report";
             HtmlGenericControl li = (HtmlGenericControl)(Page.Master.FindControl("Link_RptStock"));
             li.Attributes.Add("class", "droplink active open");
 
 
-            Lot_No_Load();
+            //Lot_No_Load();
             Transaction_No_Load();
         }
     }
@@ -51,66 +51,125 @@ public partial class Reports_RptInventry : System.Web.UI.Page
     {
         string query = "";
         DataTable dtdsupp = new DataTable();
-        txtTransNo.Items.Clear();
-        query = "Select * from Invoice_Main where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
+        txtinvoiceno.Items.Clear();
+        query = "Select * from Main ORDER BY Invoice_No DESC";
         dtdsupp = objdata.RptEmployeeMultipleDetails(query);
-        txtTransNo.DataSource = dtdsupp;
+        txtinvoiceno.DataSource = dtdsupp;
+        txttaxinvoice.DataSource = dtdsupp;
+        txtbos.DataSource = dtdsupp;
         DataRow dr = dtdsupp.NewRow();
-        dr["Invoice_Entry_No"] = "-Select-";
-        dr["Invoice_Entry_No"] = "-Select-";
+        dr["Invoice_No"] = "-Select-";
+        dr["Invoice_No"] = "-Select-";
         dtdsupp.Rows.InsertAt(dr, 0);
-        txtTransNo.DataTextField = "Invoice_Entry_No";
-        txtTransNo.DataValueField = "Invoice_Entry_No";
-        txtTransNo.DataBind();
+        txtinvoiceno.DataTextField = "Invoice_No";
+        txtinvoiceno.DataValueField = "Invoice_No";
+        txtinvoiceno.DataBind();
+        txttaxinvoice.DataTextField = "Invoice_No";
+        txttaxinvoice.DataValueField = "Invoice_No";
+        txttaxinvoice.DataBind();
+        txtbos.DataTextField = "Invoice_No";
+        txtbos.DataValueField = "Invoice_No";
+        txtbos.DataBind();
     }
 
-    private void Lot_No_Load()
-    {
-        string query = "";
-        DataTable dtdsupp = new DataTable();
-        ddlCustName.Items.Clear();
-        query = "Select SuppCode,SuppName from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
-        dtdsupp = objdata.RptEmployeeMultipleDetails(query);
-        ddlCustName.DataSource = dtdsupp;
-        DataRow dr = dtdsupp.NewRow();
-        dr["SuppCode"] = "-Select-";
-        dr["SuppName"] = "-Select-";
-        dtdsupp.Rows.InsertAt(dr, 0);
-        ddlCustName.DataTextField = "SuppName";
-        ddlCustName.DataValueField = "SuppCode";
-        ddlCustName.DataBind();
-    }
+    //private void Lot_No_Load()
+    //{
+    //    string query = "";
+    //    DataTable dtdsupp = new DataTable();
+    //    ddlCustName.Items.Clear();
+    //    query = "Select SuppCode,SuppName from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
+    //    dtdsupp = objdata.RptEmployeeMultipleDetails(query);
+    //    ddlCustName.DataSource = dtdsupp;
+    //    DataRow dr = dtdsupp.NewRow();
+    //    dr["SuppCode"] = "-Select-";
+    //    dr["SuppName"] = "-Select-";
+    //    dtdsupp.Rows.InsertAt(dr, 0);
+    //    ddlCustName.DataTextField = "SuppName";
+    //    ddlCustName.DataValueField = "SuppCode";
+    //    ddlCustName.DataBind();
+    //} `               
 
     protected void btnReport_Click(object sender, EventArgs e)
     {
         string RptName = "Invoice Details Report";
-        string TransNo;
-        string LotNo,CustNo;
+        //string InvoiceNo = "";
+        //string LotNo,CustNo;
         bool ErrFlag = false;
 
 
-        if (txtTransNo.SelectedItem.Text == "-Select-")
+        if (txtinvoiceno.SelectedItem.Text == "-Select-")
         {
             ErrFlag = true;
             ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Select the Invoice No..');", true);
         }
         if (!ErrFlag)
         {
-            ResponseHelper.Redirect("ReportDisplay.aspx?TransNo=" + txtTransNo.SelectedValue + "&ReportName=" + RptName, "_blank", "");
+            ResponseHelper.Redirect("ReportDisplay.aspx?TransNo=" + txtinvoiceno.SelectedItem.Text +  "&ReportName=" + RptName, "_blank", "");
         }
-
-
-
-        
-
     }
 
     protected void btnCancel_Click(object sender, EventArgs e)
     {
-        txtFromDate.Text = "";
-        txtToDate.Text = "";
-        ddlCustName.SelectedValue = "-Select-";
-        txtTransNo.SelectedValue = "-Select-";
+        //txtFromDate.Text = "";
+        //txtToDate.Text = "";
+        //ddlCustName.SelectedValue = "-Select-";
+        txtinvoiceno.SelectedValue = "-Select-";
     }
 
+    protected void btnTaxInvoice_Click(object sender, EventArgs e)
+    {
+        string RptName = "Tax Invoice Report";
+        //string InvoiceNo = "";
+        //string LotNo,CustNo;
+        bool ErrFlag = false;
+
+
+        if (txttaxinvoice.SelectedItem.Text == "-Select-")
+        {
+            ErrFlag = true;
+            ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Select the Invoice No..');", true);
+        }
+        if (!ErrFlag)
+        {
+            ResponseHelper.Redirect("ReportDisplay.aspx?TransNo=" + txttaxinvoice.SelectedItem.Text + "&ReportName=" + RptName, "_blank", "");
+        }
+    }
+
+    protected void btncance_Click(object sender, EventArgs e)
+    {
+        //txtFromDate.Text = "";
+        //txtToDate.Text = "";
+        //ddlCustName.SelectedValue = "-Select-";
+        txttaxinvoice.SelectedValue = "-Select-";
+    }
+
+    protected void btnbos_Click(object sender, EventArgs e)
+    {
+        string RptName = "Bill of Supply Report";
+        //string InvoiceNo = "";
+        //string LotNo,CustNo;
+        bool ErrFlag = false;
+
+
+        if (txtbos.SelectedItem.Text == "-Select-")
+        {
+            ErrFlag = true;
+            ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Select the Invoice No..');", true);
+        }
+        if (!ErrFlag)
+        {
+            ResponseHelper.Redirect("ReportDisplay.aspx?TransNo=" + txtbos.SelectedItem.Text + "&ReportName=" + RptName, "_blank", "");
+        }
+    }
+
+    protected void btncanc_Click(object sender, EventArgs e)
+    {
+        //txtFromDate.Text = "";
+        //txtToDate.Text = "";
+        //ddlCustName.SelectedValue = "-Select-";
+        txtbos.SelectedValue = "-Select-";
+    }
+
+
+    
 }

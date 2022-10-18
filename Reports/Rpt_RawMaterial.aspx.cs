@@ -72,17 +72,17 @@ public partial class Reports_Rpt_RawMaterial : System.Web.UI.Page
     {
         string query = "";
         DataTable dtdsupp = new DataTable();
-        txtSupplierName.Items.Clear();
+        txtcustomername.Items.Clear();
         query = "Select * from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
         dtdsupp = objdata.RptEmployeeMultipleDetails(query);
-        txtSupplierName.DataSource = dtdsupp;
+        txtcustomername.DataSource = dtdsupp;
         DataRow dr = dtdsupp.NewRow();
         dr["SuppCode"] = "-Select-";
         dr["SuppName"] = "-Select-";
         dtdsupp.Rows.InsertAt(dr, 0);
-        txtSupplierName.DataTextField = "SuppName";
-        txtSupplierName.DataValueField = "SuppCode";
-        txtSupplierName.DataBind();
+        txtcustomername.DataTextField = "SuppName";
+        txtcustomername.DataValueField = "SuppCode";
+        txtcustomername.DataBind();
     }
 
     private void Variety_Name_Load()
@@ -135,9 +135,9 @@ public partial class Reports_Rpt_RawMaterial : System.Web.UI.Page
         {
             TransNo = "";
         }
-        if (txtSupplierName.SelectedItem.Text != "-Select-")
+        if (txtcustomername.SelectedItem.Text != "-Select-")
         {
-            SuppCode = txtSupplierName.SelectedValue;
+            SuppCode = txtcustomername.SelectedValue;
             
         }
         else
@@ -171,7 +171,7 @@ public partial class Reports_Rpt_RawMaterial : System.Web.UI.Page
     protected void btnCancel_Click(object sender, EventArgs e)
     {
         txtTransNo.SelectedValue = "-Select-";
-        txtSupplierName.SelectedValue = "-Select-";
+        txtcustomername.SelectedValue = "-Select-";
         txtGoDownName.SelectedValue = "-Select-";
         txtVarietyName.SelectedValue = "-Select-";
         txtFromDate.Text = ""; txtToDate.Text = "";

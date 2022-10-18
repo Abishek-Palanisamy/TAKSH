@@ -44,7 +44,7 @@ public partial class master_forms_ItemMain : System.Web.UI.Page
     {
         string query = "";
         DataTable DT = new DataTable();
-        query = "Select ItemCode,ItemName,ItemQty,Amount,HSNcode from ItemMaster where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
+        query = "Select * from MstItem";
         DT = objdata.RptEmployeeMultipleDetails(query);
         Repeater1.DataSource = DT;
         Repeater1.DataBind();
@@ -52,12 +52,12 @@ public partial class master_forms_ItemMain : System.Web.UI.Page
 
     protected void GridEditClick(object sender, CommandEventArgs e)
     {
-        //txtSupplierCode.Text = e.CommandName.ToString();
+        //txtCustomerCode.Text = e.CommandName.ToString();
         //btnSearch_Click(sender, e);
 
-        string Item_No = e.CommandName.ToString();
-        Session.Remove("ItemCode");
-        Session["ItemCode"] = Item_No;
+        string Item_Name = e.CommandName.ToString();
+        Session.Remove("ItemName");
+        Session["ItemName"] = Item_Name;
         Response.Redirect("ItemSub.aspx");
 
     }
@@ -81,11 +81,11 @@ public partial class master_forms_ItemMain : System.Web.UI.Page
         if (ErrFlag == false)
         {
             DataTable DT = new DataTable();
-            query = "Select * from ItemMaster where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And ItemCode='" + e.CommandName.ToString() + "'";
+            query = "Select * from MstItem where Item_Name='" + e.CommandName.ToString() + "'";
             DT = objdata.RptEmployeeMultipleDetails(query);
             if (DT.Rows.Count != 0)
             {
-                query = "Delete from ItemMaster where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And ItemCode='" + e.CommandName.ToString() + "'";
+                query = "Delete from MstItem where Item_Name='" + e.CommandName.ToString() + "'";
                 objdata.RptEmployeeMultipleDetails(query);
                 ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Item Details Deleted Successfully');", true);
                 Load_Data();
@@ -95,7 +95,7 @@ public partial class master_forms_ItemMain : System.Web.UI.Page
     }
     protected void btnAdd_Click(object sender, EventArgs e)
     {
-        Session.Remove("ItemCode");
+        Session.Remove("ItemName");
         Response.Redirect("ItemSub.aspx");
     }
 

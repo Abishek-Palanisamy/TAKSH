@@ -217,7 +217,7 @@
 							</div>
 							<div class="col-sm-6">
                                 <asp:TextBox ID="Tel_no" MaxLength="7" class="form-control" runat="server"></asp:TextBox>
-                                <asp:RegularExpressionValidator ID="RegExpValdTelNo" ValidationExpression="[0-9]{7}" runat="server" class="form_error" 
+                                <asp:RegularExpressionValidator ID="RegExpValdPanNo" ValidationExpression="[0-9]{7}" runat="server" class="form_error" 
                                     ControlToValidate="Tel_no" ValidationGroup="Validate_Field" ErrorMessage="Tel.No length 7">
                                 </asp:RegularExpressionValidator>
                                 <cc1:FilteredTextBoxExtender ID="FilteredTextBoxExtender1" runat="server" FilterMode="ValidChars" FilterType="Custom,Numbers"

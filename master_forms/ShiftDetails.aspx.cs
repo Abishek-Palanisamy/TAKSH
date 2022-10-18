@@ -188,7 +188,7 @@ public partial class master_forms_ShiftDetails : System.Web.UI.Page
         DT = objdata.RptEmployeeMultipleDetails(query);
         if (DT.Rows.Count != 0)
         {
-            //txtSupplierCode.Text = DT.Rows[0]["SuppCode"].ToString();
+            //txtCustomerCode.Text = DT.Rows[0]["SuppCode"].ToString();
             txtShiftName.Text = DT.Rows[0]["ShiftName"].ToString();
            // RdpActiveMode.SelectedValue = DT.Rows[0]["ActiveMode"].ToString();
             txtStartTime.Text = DT.Rows[0]["StartTime"].ToString();

@@ -20,6 +20,7 @@ public partial class master_forms_GstMst : System.Web.UI.Page
     string SessionUserID;
     string SessionUserName;
     string SessionSupplierCode;
+    static string ItemName;
 
     protected void Page_Load(object sender, EventArgs e)
     {
@@ -54,6 +55,69 @@ public partial class master_forms_GstMst : System.Web.UI.Page
     }
    
 
+   
+
+    protected void btnCancel_Click(object sender, EventArgs e)
+    {
+        Clear_All_Field();
+    }
+    private void Clear_All_Field()
+    {
+        txtGstType.Text = ""; txtSgst.Text = ""; txtCgst.Text = "";
+        txtIgst.Text = "";
+
+       
+        btnSave.Text = "Save";
+        //txtItemCode.Enabled = true;
+        //Load_RandomID();
+        //txtState.SelectedValue = "1";
+        //txtCountry.SelectedValue = "1";
+    }
+    protected void GridEditClick(object sender, CommandEventArgs e)
+    {
+        string query = "";
+        DataTable DT = new DataTable();
+        query = "Select GstType,Cgst,Sgst,Igst from MstGst where GstType='" + e.CommandName.ToString() + "'";
+        ItemName = e.CommandName.ToString();
+        DT = objdata.RptEmployeeMultipleDetails(query);
+        if (DT.Rows.Count != 0)
+        {
+            txtGstType.Text = DT.Rows[0]["GstType"].ToString();
+            txtCgst.Text = DT.Rows[0]["Cgst"].ToString();
+            txtSgst.Text = DT.Rows[0]["Sgst"].ToString();
+            txtIgst.Text = DT.Rows[0]["Igst"].ToString();
+        }
+        btnSave.Text = "Update";
+    }
+    protected void GridDeleteClick(object sender, CommandEventArgs e)
+    {
+        string query = "";
+        DataTable DT = new DataTable();
+        query = "Delete from MstGst where GstType='" + e.CommandName.ToString() + "'";
+        DT = objdata.RptEmployeeMultipleDetails(query);
+        ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('GST Details Deleted Successfully');", true);
+        Load_Data();
+    }
+    protected void btnSearch_Click(object sender, EventArgs e)
+    {
+        string query = "";
+        DataTable DT = new DataTable();
+        query = "Select * from ItemMaster where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And GstType='" + txtGstType.Text + "'";
+        DT = objdata.RptEmployeeMultipleDetails(query);
+        if (DT.Rows.Count != 0)
+        {
+            txtGstType.Text = DT.Rows[0]["ItemName"].ToString();
+            txtCgst.Text = DT.Rows[0]["Description"].ToString();
+            txtSgst.Text = DT.Rows[0]["Amount"].ToString();
+            txtIgst.Text = DT.Rows[0]["HSNcode"].ToString();
+            btnSave.Text = "Update";
+        }
+        else
+        {
+            Clear_All_Field();
+        }
+    }
+
     protected void btnSave_Click(object sender, EventArgs e)
     {
         string query = "";
@@ -62,7 +126,7 @@ public partial class master_forms_GstMst : System.Web.UI.Page
 
         //User Rights Check Start
         bool ErrFlag = false;
-        bool Rights_Check = false;
+        //bool Rights_Check = false;
         if (txtGstType.Text == "")
         {
             ErrFlag = true;
@@ -84,15 +148,22 @@ public partial class master_forms_GstMst : System.Web.UI.Page
             ErrFlag = true;
             ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Enter the Item IGST...');", true);
         }
-      
+
         if (!ErrFlag)
         {
-            query = "Select * from MstGst where GstType='" + txtGstType.Text + "'";
+            if (btnSave.Text == "Save")
+            {
+                query = "Select * from MstGst where GstType='" + txtGstType.Text + "'";
+            }
+            if (btnSave.Text == "Update")
+            {
+                query = "Select * from MstGst where GstType='" + ItemName + "'";
+            }
             DT = objdata.RptEmployeeMultipleDetails(query);
             if (DT.Rows.Count != 0)
             {
                 SaveMode = "Update";
-                query = "Delete from MstGst where  GstType='" + txtGstType.Text + "'";
+                query = "Delete from MstGst where  GstType='" + ItemName + "'";
                 objdata.RptEmployeeMultipleDetails(query);
             }
             if (SaveMode != "Error")
@@ -126,81 +197,12 @@ public partial class master_forms_GstMst : System.Web.UI.Page
             }
         }
 
-        //Response.Redirect("SupplierMaster_Main.aspx");
+
 
     }
 
-    protected void btnCancel_Click(object sender, EventArgs e)
-    {
-        Clear_All_Field();
-    }
-    private void Clear_All_Field()
-    {
-        txtGstType.Text = ""; txtSgst.Text = ""; txtCgst.Text = "";
-        txtIgst.Text = ""; //txtHsn.Text = "";
-
-        //txtTel_no.Text = ""; txtMobile_no.Text = ""; txttin_no.Text = ""; txtcst_no.Text = ""; txtMail_Id.Text = "";
-        //txtdescription.Text = "";
-        //txtStdCode.Text = ""; txtMblCode.Text = "+91";
-        btnSave.Text = "Save";
-        //txtItemCode.Enabled = true;
-        //Load_RandomID();
-        //txtState.SelectedValue = "1";
-        //txtCountry.SelectedValue = "1";
-    }
-    protected void GridEditClick(object sender, CommandEventArgs e)
-    {
-        string query = "";
-        DataTable DT = new DataTable();
-        query = "Select GstType,Cgst,Sgst,Igst from MstGst where GstType='" + e.CommandName.ToString() + "'";
-        DT = objdata.RptEmployeeMultipleDetails(query);
-        if (DT.Rows.Count != 0)
-        {
-            txtGstType.Text = DT.Rows[0]["GstType"].ToString();
-            txtCgst.Text = DT.Rows[0]["Cgst"].ToString();
-            txtSgst.Text = DT.Rows[0]["Sgst"].ToString();
-            txtIgst.Text = DT.Rows[0]["Igst"].ToString();
-        }
-    }
-    protected void GridDeleteClick(object sender, CommandEventArgs e)
-    {
-        string query = "";
-        DataTable DT = new DataTable();
-        query = "Delete from MstGst where GstType='" + e.CommandName.ToString() + "'";
-        DT = objdata.RptEmployeeMultipleDetails(query);
-        ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('GST Details Deleted Successfully');", true);
-        Load_Data();
-    }
-    protected void btnSearch_Click(object sender, EventArgs e)
-    {
-        string query = "";
-        DataTable DT = new DataTable();
-        query = "Select * from ItemMaster where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And GstType='" + txtGstType.Text + "'";
-        DT = objdata.RptEmployeeMultipleDetails(query);
-        if (DT.Rows.Count != 0)
-        {
-            //txtItemCode.Text = DT.Rows[0]["SuppCode"].ToString();
-            txtGstType.Text = DT.Rows[0]["ItemName"].ToString();
-            //RdpActiveMode.SelectedValue = DT.Rows[0]["ActiveMode"].ToString();
-            txtCgst.Text = DT.Rows[0]["Description"].ToString();
-            txtSgst.Text = DT.Rows[0]["Amount"].ToString();
-            txtIgst.Text = DT.Rows[0]["HSNcode"].ToString();
 
 
 
-
-            //txtSup_Code_Hide.Text = "";
-            //txtItemCode.Enabled = false;
-            btnSave.Text = "Update";
-        }
-        else
-        {
-            Clear_All_Field();
-        }
-    }
-
-   
-
-    
 
 }

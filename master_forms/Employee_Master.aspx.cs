@@ -131,11 +131,11 @@ public partial class master_forms_Employee_Master : System.Web.UI.Page
                 }
                 //Insert Compnay Details
                 query = "Insert Into MstEmployee(Ccode,Lcode,EmpCode,EmpName,ActiveMode,Designation,MailID,Address1,Address2,";
-                query = query + " City,PinCode,State,Country,Std_Code,TelNo,Mobile_Code,MobileNo,Description,UserID,UserName) Values ('" + SessionCcode + "',";
+                query = query + " City,PinCode,State,Country,Std_Code,PanNo,Mobile_Code,MobileNo,Description,UserID,UserName) Values ('" + SessionCcode + "',";
                 query = query + " '" + SessionLcode + "','" + txtEmployeeCode.Text + "','" + txtEmployeeName.Text + "','" + ActiveMode + "',";
                 query = query + " '" + txtdesignation.Text + "','" + txtMail_Id.Text + "','" + txtAddress1.Text + "','" + txtAddress2.Text + "',";
                 query = query + " '" + txtCity.Text + "','" + txtPincode.Text + "','" + txtState.Text + "','" + txtCountry.Text + "',";
-                query = query + " '" + txtStdCode.Text + "','" + txtTel_no.Text + "','" + txtMblCode.Text + "','" + txtMobile_no.Text + "','" + txtdescription.Text + "',";
+                query = query + " '" + txtStdCode.Text + "','" + txtpanno.Text + "','" + txtMblCode.Text + "','" + txtMobile_no.Text + "','" + txtdescription.Text + "',";
                 query = query + " '" + SessionUserID + "','" + SessionUserName + "')";
                 objdata.RptEmployeeMultipleDetails(query);
 
@@ -168,7 +168,7 @@ public partial class master_forms_Employee_Master : System.Web.UI.Page
     {
         txtEmployeeCode.Text = ""; txtEmployeeName.Text = ""; RdpActiveMode.SelectedValue = "1"; txtdesignation.Text = "";
         txtMail_Id.Text = ""; txtAddress1.Text = ""; txtAddress2.Text = ""; txtCity.Text = ""; txtPincode.Text = ""; 
-        txtState.Text = ""; txtCountry.Text = "";txtTel_no.Text = ""; txtMobile_no.Text = ""; txtdescription.Text = "";
+        txtState.Text = ""; txtCountry.Text = "";txtpanno.Text = ""; txtMobile_no.Text = ""; txtdescription.Text = "";
         txtStdCode.Text = ""; txtMblCode.Text = "+91";
         btnSave.Text = "Save";
         txtEmployeeCode.Enabled = false;
@@ -195,7 +195,7 @@ public partial class master_forms_Employee_Master : System.Web.UI.Page
             txtState.Text = DT.Rows[0]["State"].ToString();
             txtCountry.Text = DT.Rows[0]["Country"].ToString();
             txtStdCode.Text = DT.Rows[0]["Std_Code"].ToString();
-            txtTel_no.Text = DT.Rows[0]["TelNo"].ToString();
+            txtpanno.Text = DT.Rows[0]["PanNo"].ToString();
             txtMblCode.Text = DT.Rows[0]["Mobile_Code"].ToString();
             txtMobile_no.Text = DT.Rows[0]["MobileNo"].ToString();
             txtdescription.Text = DT.Rows[0]["Description"].ToString();

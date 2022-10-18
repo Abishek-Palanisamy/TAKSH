@@ -148,10 +148,10 @@ public partial class master_forms_transporter : System.Web.UI.Page
                 }
                 //Insert Compnay Details
                 query = "Insert Into MstTransporter(Ccode,Lcode,TransPortCode,TransPortName,VehicleNo,Type,Address1,Address2,City,Pincode,State,";
-                query = query + " Country,Std_Code,TelNo,Mobile_Code,MobileNo,TinNo,CstNo,MailID,Description,UserID,UserName) Values ('" + SessionCcode + "',";
+                query = query + " Country,Std_Code,PanNo,Mobile_Code,MobileNo,TinNo,CstNo,MailID,Description,UserID,UserName) Values ('" + SessionCcode + "',";
                 query = query + " '" + SessionLcode + "','" + txtTransporterCode.Text + "','" + txtTransporterName.Text + "','" + txtLorryNo.Text + "','" + ActiveMode + "',";
                 query = query + "'" + txtAddress1.Text + "','" + txtAddress2.Text + "','" + txtCity.Text + "','" + txtPincode.Text + "',";
-                query = query + "'" + txtState.Text + "','" + txtCountry.Text + "','" + txtStdCode.Text + "','" + txtTel_no.Text + "','" + txtMblCode.Text + "','" + txtMobile_no.Text + "',";
+                query = query + "'" + txtState.Text + "','" + txtCountry.Text + "','" + txtStdCode.Text + "','" + txtpanno.Text + "','" + txtMblCode.Text + "','" + txtMobile_no.Text + "',";
                 query = query + "'" + txttin_no.Text + "','" + txtcst_no.Text + "','" + txtMail_Id.Text + "','" + txtdescription.Text + "',";
                 query = query + "'" + SessionUserID + "','" + SessionUserName + "')";
                 objdata.RptEmployeeMultipleDetails(query);
@@ -187,7 +187,7 @@ public partial class master_forms_transporter : System.Web.UI.Page
     {
         txtTransporterCode.Text = ""; txtTransporterName.Text = ""; RdpActiveMode.SelectedValue = "1"; txtAddress1.Text = "";
         txtAddress2.Text = ""; txtCity.Text = ""; txtPincode.Text = ""; txtState.Text = ""; txtCountry.Text = "";
-        txtTel_no.Text = ""; txtMobile_no.Text = ""; txttin_no.Text = ""; txtcst_no.Text = ""; txtMail_Id.Text = "";
+        txtpanno.Text = ""; txtMobile_no.Text = ""; txttin_no.Text = ""; txtcst_no.Text = ""; txtMail_Id.Text = "";
         txtdescription.Text = "";
         txtStdCode.Text = ""; txtMblCode.Text = "+91";
         btnSave.Text = "Save";
@@ -214,7 +214,7 @@ public partial class master_forms_transporter : System.Web.UI.Page
             txtState.Text = DT.Rows[0]["State"].ToString();
             txtCountry.Text = DT.Rows[0]["Country"].ToString();
             txtStdCode.Text = DT.Rows[0]["Std_Code"].ToString();
-            txtTel_no.Text = DT.Rows[0]["TelNo"].ToString();
+            txtpanno.Text = DT.Rows[0]["PanNo"].ToString();
             txtMblCode.Text = DT.Rows[0]["Mobile_Code"].ToString();
             txtMobile_no.Text = DT.Rows[0]["MobileNo"].ToString();
             txttin_no.Text = DT.Rows[0]["TinNo"].ToString();

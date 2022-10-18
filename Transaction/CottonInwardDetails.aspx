@@ -300,8 +300,7 @@
 				                    <div class="form-group col-md-4">
 					                    <label for="exampleInputName">Supplier Name</label><span class="mandatory">*</span></label>
                                         <asp:DropDownList ID="txtSupplierName" runat="server" 
-                                            class="js-states form-control" AutoPostBack="True" 
-                                            onselectedindexchanged="txtSupplierName_SelectedIndexChanged">
+                                            class="js-states form-control" AutoPostBack="True" >
                                         </asp:DropDownList>
                                         <asp:RequiredFieldValidator InitialValue="-Select-" ControlToValidate="txtSupplierName" ValidationGroup="Validate_Field" class="form_error" ID="RequiredFieldValidator20" runat="server" EnableClientScript="true" ErrorMessage="This field is required.">
                                         </asp:RequiredFieldValidator>

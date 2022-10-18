@@ -21,7 +21,9 @@
         <link href="<%= ResolveUrl("assets/plugins/datatables/css/jquery.datatables.min.css") %>" rel="stylesheet" type="text/css"/>
         <link href="<%= ResolveUrl("assets/plugins/datatables/css/jquery.datatables_themeroller.css") %>" rel="stylesheet" type="text/css"/>
         <link href="<%= ResolveUrl("assets/plugins/x-editable/bootstrap3-editable/css/bootstrap-editable.css") %>" rel="stylesheet" type="text/css"/>
-        <link href="<%= ResolveUrl("assets/plugins/bootstrap-datepicker/css/datepicker3.css") %>" rel="stylesheet" type="text/css"/>
+        <link href="<%= ResolveUrl("assets/plugins/bootstrap-datepicker/css/datepicker3.css") %>" rel="stylesheet" type="text/css" />
+    <%--<link rel="stylesheet" href="/assets/adminlte/components/bootstrap-datepicker/dist/css/bootstrap-datepicker.min.css"/>--%>
+
         
 
         <link href="<%= ResolveUrl("assets/plugins/sweetalert-master/dist/sweetalert.css") %>" rel="stylesheet" type="text/css"/>
@@ -91,7 +93,7 @@
                                  <ul class="nav navbar-nav navbar-center">
                                  <li>
                                    <a href="#" class="dropdown-toggle waves-effect waves-button waves-classic" data-toggle="dropdown">
-                                        <asp:Label ID="lblCompanyName" runat="server" class="user-name" Text="MAX SYSTEMS" 
+                                        <asp:Label ID="lblCompanyName" runat="server" class="user-name" Text="TAKSH LOGI SOLUTIONS LLP" 
                                            Font-Bold="True" Font-Size="19" Font-Names="Aharoni" ></asp:Label> 
                                    </a>
                                  </li>
@@ -100,7 +102,7 @@
                              <ul class="nav navbar-nav navbar-right">
                             <li class="dropdown">                            
                                 <%--Go to Cotton--%>
-                                <asp:Label ID="btnCotton" runat="server" Text=""></asp:Label>                           
+                                <asp:Label ID="btnCotton" runat="server" Text=""></asp:Label>                             
                                 <%--Go to Production--%>
                                 <asp:ImageButton ID="btnProduction" runat="server" 
                                     ImageUrl="~/assets/images/sales/production.jpg" onclick="btnProduction_Click"></asp:ImageButton>
@@ -169,16 +171,17 @@
                         </li>
                         <li class="droplink" runat="server" id="Link_Master"><a href="#"><span class="menu-icon icon-layers"></span><p>Master</p><span class="arrow"></span></a>
                             <ul class="sub-menu">
-                            
-                            <li id="Mnu_ItemMst" runat="server"><a href="<%= ResolveUrl("master_forms/ItemMain.aspx") %>">Item Master</a></li>
-                                 <li id="Li1" runat="server"><a href="<%= ResolveUrl("master_forms/ConsistItemMstMain.aspx") %>">Consist Item Master</a></li>
-                            <li id="Mnu_Supplier" runat="server"><a href="<%= ResolveUrl("master_forms/SupplierMaster_Main.aspx") %>">Supplier Master</a></li>
-                            <li id="Mnu_Employee" runat="server"><a href="<%= ResolveUrl("master_forms/Employee_Master.aspx") %>">Employee Master</a></li>
-                            <li id="Mnu_GSTMst" runat="server"><a href="<%= ResolveUrl("master_forms/GstMst.aspx") %>">GST Master</a></li>
-                            
-                            
-                               
-                              <%-- <li id="Mnu_ColorMst" runat="server"><a href="<%= ResolveUrl("master_forms/ColorMst.aspx") %>">Color Master</a></li>
+
+                                <li id="Mnu_ItemMst" runat="server"><a href="<%= ResolveUrl("master_forms/ItemMain.aspx") %>">Item Master</a></li>
+                                <li id="Li1" runat="server"><a href="<%= ResolveUrl("master_forms/JobMstMain.aspx") %>">Job Master</a></li>
+                                <li id="Li2" runat="server"><a href="<%= ResolveUrl("master_forms/Consignee_Main.aspx") %>">Consignee Master</a></li>
+                                <li id="Mnu_Supplier" runat="server"><a href="<%= ResolveUrl("master_forms/CustomerMST_Main.aspx") %>">Customer Master</a></li>
+                                <li id="Mnu_Employee" runat="server"><a href="<%= ResolveUrl("master_forms/Employee_Master.aspx") %>">Employee Master</a></li>
+                                <li id="Mnu_GSTMst" runat="server"><a href="<%= ResolveUrl("master_forms/GstMst.aspx") %>">GST Master</a></li>
+
+
+
+                                <%-- <li id="Mnu_ColorMst" runat="server"><a href="<%= ResolveUrl("master_forms/ColorMst.aspx") %>">Color Master</a></li>
                                <li id="Mnu_Department" runat="server"><a href="<%= ResolveUrl("master_forms/department.aspx") %>">Department Master</a></li>
                                
                                

@@ -56,7 +56,59 @@ public class TransactionNoGenerate
         string[] Fin_year_Split = FinYearCode.Split('_');
         string Fin_year = "/" + RightVal(Fin_year_Split[0], 2) + "-" + RightVal(Fin_year_Split[1], 2);
 
-        query = "Select * from MstNumberingSetup where Ccode='" + CompCode + "' And Lcode='" + LocCode + "' And FormName='" + FormName + "' And Suffix='" + Fin_year + "'";
+        query = "Select * from MstNumberingSetup where Ccode='" + CompCode + "' And Lcode='" + LocCode + "' And FormName='" + FormName + "'";
+        //And Suffix='" + Fin_year + "'";
+        DT = objdata.RptEmployeeMultipleDetails(query);
+        if (DT.Rows.Count != 0)
+        {
+            Prefix = DT.Rows[0]["Prefix"].ToString();
+            Last_No = DT.Rows[0]["EndNo"].ToString();
+            Fin_Year_Join = DT.Rows[0]["Suffix"].ToString();
+
+            //Zero Add
+            if (Last_No.Length < 4)
+            {
+                for (int i = Last_No.Length; i <= 4; i++)
+                {
+                    Zero_Join = Zero_Join + "0";
+                }
+            }
+
+            Final_Transaction_No = Prefix + Zero_Join + Last_No + Fin_Year_Join;
+
+            //Final_Transaction_No = Last_No;
+
+            //Insert Last No Increment
+            //string New_Last_No = "";
+            //New_Last_No = (Convert.ToDecimal(Last_No) + Convert.ToDecimal(1)).ToString();
+            //query = "Update MstNumberingSetup Set EndNo='" + New_Last_No + "' where Ccode='" + CompCode + "' And Lcode='" + LocCode + "' And FormName='" + FormName + "' ";
+            ////And Suffix='" + Fin_year + "'";
+            //objdata.RptEmployeeMultipleDetails(query);
+        }
+        else
+        {
+            Final_Transaction_No = "";
+        }
+        return Final_Transaction_No;
+    }
+
+    public string Auto_Generate_No_Numbering_Setup_Update(string CompCode, string LocCode, string FormName, string FinYearCode)
+    {
+        BALDataAccess objdata = new BALDataAccess();
+
+        string Prefix = "";
+        string Fin_Year_Join = "";
+        string Last_No = "0";
+        string query = "";
+        string Final_Transaction_No = "";
+        string Zero_Join = "";
+        DataTable DT = new DataTable();
+
+        string[] Fin_year_Split = FinYearCode.Split('_');
+        string Fin_year = "/" + RightVal(Fin_year_Split[0], 2) + "-" + RightVal(Fin_year_Split[1], 2);
+
+        query = "Select * from MstNumberingSetup where Ccode='" + CompCode + "' And Lcode='" + LocCode + "' And FormName='" + FormName + "'";
+        //And Suffix='" + Fin_year + "'";
         DT = objdata.RptEmployeeMultipleDetails(query);
         if (DT.Rows.Count != 0)
         {
@@ -80,7 +132,8 @@ public class TransactionNoGenerate
             //Insert Last No Increment
             string New_Last_No = "";
             New_Last_No = (Convert.ToDecimal(Last_No) + Convert.ToDecimal(1)).ToString();
-            query = "Update MstNumberingSetup Set EndNo='" + New_Last_No + "' where Ccode='" + CompCode + "' And Lcode='" + LocCode + "' And FormName='" + FormName + "' And Suffix='" + Fin_year + "'";
+            query = "Update MstNumberingSetup Set EndNo='" + New_Last_No + "' where Ccode='" + CompCode + "' And Lcode='" + LocCode + "' And FormName='" + FormName + "' ";
+            //And Suffix='" + Fin_year + "'";
             objdata.RptEmployeeMultipleDetails(query);
         }
         else
@@ -218,7 +271,8 @@ public class TransactionNoGenerate
         query = query + " And UserID='" + UserID_Str + "' And ModuleID='" + ModuleID + "' And MenuID='" + MenuID + "'";
         query = query + " And FormName='" + FormName + "' And ViewRights='1'";
         dt = objdata.RptEmployeeMultipleDetails(query);
-        if (dt.Rows.Count != 0) { View_Rights = true; }
+        if (dt.Rows.Count != 0) 
+        { View_Rights = true; }
 
         return View_Rights;
     }

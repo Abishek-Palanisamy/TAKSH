@@ -180,7 +180,7 @@
 							        </div>
 							        <div class="col-sm-8">
 					                    <asp:TextBox ID="txtPhone" MaxLength="7" class="form-control" runat="server"></asp:TextBox>
-					                    <asp:RegularExpressionValidator ID="RegExpValdTelNo" ValidationExpression="[0-9]{7}" runat="server" class="form_error" 
+					                    <asp:RegularExpressionValidator ID="RegExpValdPanNo" ValidationExpression="[0-9]{7}" runat="server" class="form_error" 
                                             ControlToValidate="txtPhone" ValidationGroup="Validate_Field" ErrorMessage="Phone.No length 7">
                                         </asp:RegularExpressionValidator>
                                         <cc1:FilteredTextBoxExtender ID="FilteredTextBoxExtender1" runat="server" FilterMode="ValidChars" FilterType="Custom,Numbers"

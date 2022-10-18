@@ -130,10 +130,10 @@ public partial class master_forms_AgentMst : System.Web.UI.Page
                 
                 //Insert Agent Details
                 query = "Insert Into MstAgent(Ccode,Lcode,AgentID,AgentName,Address1,Address2,Pincode,";
-                query = query + " Std_Code,TelNo,Mobile_Code,MobileNo,MailID,Area,UserID,UserName) Values ('" + SessionCcode + "',";
+                query = query + " Std_Code,PanNo,Mobile_Code,MobileNo,MailID,Area,UserID,UserName) Values ('" + SessionCcode + "',";
                 query = query + " '" + SessionLcode + "','" + txtAgentID.Text.ToUpper() + "','" + txtAgentName.Text + "',";
                 query = query + "'" + txtAddress1.Text + "','" + txtAddress2.Text + "','" + txtPincode.Text + "',";
-                query = query + "'" + txtStdCode.Text + "','" + txtTel_no.Text + "','" + txtMblCode.Text + "','" + txtMobile_no.Text + "',";
+                query = query + "'" + txtpanno.Text + "','" + txtMblCode.Text + "','" + txtMobile_no.Text + "',";
                 query = query + "'" + txtMail_Id.Text + "','" + txtArea.Text + "',";
                 query = query + "'" + SessionUserID + "','" + SessionUserName + "')";
                 objdata.RptEmployeeMultipleDetails(query);
@@ -168,9 +168,9 @@ public partial class master_forms_AgentMst : System.Web.UI.Page
     private void Clear_All_Field()
     {
         txtAgentID.Text = ""; txtAgentName.Text = ""; txtAddress1.Text = "";
-        txtAddress2.Text = ""; txtPincode.Text = ""; txtTel_no.Text = ""; txtMobile_no.Text = ""; txtMail_Id.Text = "";
+        txtAddress2.Text = ""; txtPincode.Text = ""; txtpanno.Text = ""; txtMobile_no.Text = ""; txtMail_Id.Text = "";
         txtArea.Text = "";
-        txtStdCode.Text = ""; txtMblCode.Text = "+91";
+        txtMblCode.Text = "+91";
         btnSave.Text = "Save";
         txtAgentID.Enabled = false;
         Load_RandomID();
@@ -184,15 +184,14 @@ public partial class master_forms_AgentMst : System.Web.UI.Page
         DT = objdata.RptEmployeeMultipleDetails(query);
         if (DT.Rows.Count != 0)
         {
-            //txtSupplierCode.Text = DT.Rows[0]["SuppCode"].ToString();
+            //txtCustomerCode.Text = DT.Rows[0]["SuppCode"].ToString();
             txtAgentName.Text = DT.Rows[0]["AgentName"].ToString();
            
             txtAddress1.Text = DT.Rows[0]["Address1"].ToString();
             txtAddress2.Text = DT.Rows[0]["Address2"].ToString();
          
             txtPincode.Text = DT.Rows[0]["Pincode"].ToString();
-             txtStdCode.Text = DT.Rows[0]["Std_Code"].ToString();
-            txtTel_no.Text = DT.Rows[0]["TelNo"].ToString();
+            txtpanno.Text = DT.Rows[0]["Pan No"].ToString();
             txtMblCode.Text = DT.Rows[0]["Mobile_Code"].ToString();
             txtMobile_no.Text = DT.Rows[0]["MobileNo"].ToString();
            

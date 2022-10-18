@@ -509,7 +509,7 @@ public partial class Transaction_RawMaterialDelivery : System.Web.UI.Page
         }
 
         //Check Supplier Name
-        //query = "Select * from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And SuppCode='" + txtSupplierName.SelectedValue + "'";
+        //query = "Select * from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And SuppCode='" + txtcustomername.SelectedValue + "'";
         //qry_dt = objdata.RptEmployeeMultipleDetails(query);
         //if (qry_dt.Rows.Count == 0)
         //{

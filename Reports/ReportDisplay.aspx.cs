@@ -393,7 +393,25 @@ public partial class Reports_ReportDisplay : System.Web.UI.Page
             //FromDate = Request.QueryString["FromDate"].ToString();
             //ToDate = Request.QueryString["ToDate"].ToString();
 
-            Invoice_Report();
+            Invoice();
+        }
+        else if (RptName.ToString() == "Tax Invoice Report")
+        {
+            Transaction_No = Request.QueryString["TransNo"].ToString();
+            //Supplier_Code = Request.QueryString["SuppCode"].ToString();
+            //FromDate = Request.QueryString["FromDate"].ToString();
+            //ToDate = Request.QueryString["ToDate"].ToString();
+
+            TaxInvoice();
+        }
+        else if (RptName.ToString() == "Bill of Supply Report")
+        {
+            Transaction_No = Request.QueryString["TransNo"].ToString();
+            //Supplier_Code = Request.QueryString["SuppCode"].ToString();
+            //FromDate = Request.QueryString["FromDate"].ToString();
+            //ToDate = Request.QueryString["ToDate"].ToString();
+
+            Bill_of_Supply();
         }
         else if (RptName.ToString() == "Carding Details Report")
         {
@@ -5132,6 +5150,79 @@ public partial class Reports_ReportDisplay : System.Web.UI.Page
             ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('No Records Matched..');", true);
             lblUploadSuccessfully.Text = "No Records Matched..";
         }
+    }
+
+
+    public void Invoice()
+    {
+        DataTable dt = new DataTable();
+        SSQL = "";
+        SSQL = SSQL + "select m.Job_No,m.Invoice_No,m.Invoice_Date,m.Due_Date,m.Customer_Name,m.Address,m.City,m.Place_of_Supply,m.State,m.GST_No,m.PAN_No,";
+        SSQL = SSQL + "m.Consignee,m.Inco_Terms,m.Shipment_Scope,m.Commodity,m.BL_AWB_No,m.MBL_AWB_Date,m.Carrier,m.SB_No,m.SB_No_Date,m.Packages,";
+        SSQL = SSQL + "m.Volume,m.Net_Weight,m.Gross_Weight,m.Vessel_Voy,m.No_of_Container,m.Container_No,m.Loading_Port,m.Destination,m.Shipment_Scope,m.Remarks,m.Cust_Inv_No,i.Item_Name,i.HSN_Code,i.Currency,i.Amount,i.Exchange_Rate,";
+        SSQL = SSQL + "i.Tax_Type,i.Non_GST_Exempt_Value,i.Taxable_value,i.GST_Type,i.CGST,i.CGST_Amount,i.SGST,i.SGST_Amount,i.IGST,i.IGST_Amount,i.Total_GST,i.Net_Amount";
+        SSQL = SSQL + " from Main as m inner join Items as i on m.Invoice_No = i.Invoice_No where m.Invoice_No = '"+ Transaction_No + "' Order By i.Invoice_No";
+        dt = objdata.RptEmployeeMultipleDetails(SSQL);
+        DataSet ds1 = new DataSet();
+        ds1.Tables.Add(dt);
+        ReportDocument r = new ReportDocument();
+        r.Load(Server.MapPath("~/TaxInvoice.rpt"));
+        r.SetDataSource(ds1.Tables[0]);
+        //CrystalReportViewer1.ReportSource = r;
+        r.ExportToHttpResponse(ExportFormatType.PortableDocFormat, Response, false, "");
+        CrystalReportViewer1.ReportSource = r;
+        CrystalReportViewer1.RefreshReport();
+        CrystalReportViewer1.DataBind();
+
+
+    }
+
+    public void TaxInvoice()
+    {
+        DataTable dt = new DataTable();
+        SSQL = "";
+        SSQL = SSQL + "select m.Job_No,m.Invoice_No,m.Invoice_Date,m.Due_Date,m.Customer_Name,m.Address,m.City,m.Place_of_Supply,m.State,m.GST_No,m.PAN_No,";
+        SSQL = SSQL + "m.Consignee,m.Inco_Terms,m.Shipment_Scope,m.Commodity,m.BL_AWB_No,m.MBL_AWB_Date,m.Carrier,m.SB_No,m.SB_No_Date,m.Packages,";
+        SSQL = SSQL + "m.Volume,m.Net_Weight,m.Gross_Weight,m.Vessel_Voy,m.No_of_Container,m.Container_No,m.Loading_Port,m.Destination,m.Shipment_Scope,m.Remarks,m.Cust_Inv_No,i.Item_Name,i.HSN_Code,i.Currency,i.Amount,i.Exchange_Rate,";
+        SSQL = SSQL + "i.Tax_Type,i.Non_GST_Exempt_Value,i.Taxable_value,i.GST_Type,i.CGST,i.CGST_Amount,i.SGST,i.SGST_Amount,i.IGST,i.IGST_Amount,i.Total_GST,i.Net_Amount";
+        SSQL = SSQL + " from Main as m inner join Items as i on m.Invoice_No = i.Invoice_No where m.Invoice_No = '" + Transaction_No + "' and i.Tax_Type <> 'E' Order By i.Invoice_No";
+        dt = objdata.RptEmployeeMultipleDetails(SSQL);
+        DataSet ds1 = new DataSet();
+        ds1.Tables.Add(dt);
+        ReportDocument r = new ReportDocument();
+        r.Load(Server.MapPath("~/InvoiceReport.rpt"));
+        r.SetDataSource(ds1.Tables[0]);
+        //CrystalReportViewer1.ReportSource = r;
+        r.ExportToHttpResponse(ExportFormatType.PortableDocFormat, Response, false, "");
+        CrystalReportViewer1.ReportSource = r;
+        CrystalReportViewer1.RefreshReport();
+        CrystalReportViewer1.DataBind();
+
+
+    }
+
+    public void Bill_of_Supply()
+    {
+        DataTable dt = new DataTable();
+        SSQL = "";
+        SSQL = SSQL + "Select m.Job_No,m.Invoice_No,m.Invoice_Date,m.Due_Date,m.Customer_Name,m.Address,m.City,m.Place_of_Supply,m.State,m.GST_No,m.PAN_No,";
+        SSQL = SSQL + "m.Consignee,m.Inco_Terms,m.Shipment_Scope,m.Commodity,m.BL_AWB_No,m.MBL_AWB_Date,m.Carrier,m.SB_No,m.SB_No_Date,m.Packages,";
+        SSQL = SSQL + "m.Volume,m.Net_Weight,m.Gross_Weight,m.Vessel_Voy,m.No_of_Container,m.Container_No,m.Loading_Port,m.Destination,m.Shipment_Scope,m.Remarks,m.Cust_Inv_No,i.Item_Name,i.HSN_Code,i.Currency,i.Amount,i.Exchange_Rate,";
+        SSQL = SSQL + "i.Tax_Type,i.Non_GST_Exempt_Value,i.Taxable_value,i.GST_Type,i.CGST,i.CGST_Amount,i.SGST,i.SGST_Amount,i.IGST,i.IGST_Amount,i.Total_GST,i.Net_Amount";
+        SSQL = SSQL + " from Main as m inner join Items as i on m.Invoice_No = i.Invoice_No where m.Invoice_No = '" + Transaction_No + "' and i.Tax_Type <> 'E' Order By i.Invoice_No";
+        dt = objdata.RptEmployeeMultipleDetails(SSQL);
+        DataSet ds1 = new DataSet();
+        ds1.Tables.Add(dt);
+        ReportDocument r = new ReportDocument();
+        r.Load(Server.MapPath("~/Billofsupply.rpt"));
+        r.SetDataSource(ds1.Tables[0]);
+        //CrystalReportViewer1.ReportSource = r;
+        r.ExportToHttpResponse(ExportFormatType.PortableDocFormat, Response, false, "");
+        CrystalReportViewer1.ReportSource = r;
+        CrystalReportViewer1.RefreshReport();
+        CrystalReportViewer1.DataBind();
+
+
     }
 
     //Cotton_Inward_Details_Report start

@@ -39,33 +39,54 @@
 				  
 				   <div class="col-md-12">
 					<div class="row">
-						    <div class="form-group col-md-4">
-					            <label for="exampleInputName">Trans No</label>
-                                <asp:DropDownList ID="txtTransNo" runat="server" class="js-states form-control">
-                                </asp:DropDownList>
-                            </div>		        
-					        <div class="form-group col-md-8"><br />
-					        
-					        <asp:Button ID="btnReport" class="btn btn-success"  runat="server" 
-                                 Text="Report" onclick="btnReport_Click"  />
-                             <asp:Button ID="btnCancel" class="btn btn-danger" runat="server" Text="Cancel" 
-                                 onclick="btnCancel_Click" />
-					            <%--<label for="exampleInputName">Customer Name</label>--%>
-                                <asp:DropDownList ID="ddlCustName" Visible="false" runat="server" class="js-states form-control">
-                                </asp:DropDownList>
-					        </div>
-				            <div class="form-group col-md-4">
-					            <%--<label for="exampleInputName">From Date</label>
-                                 <div class="input-group m-b-sm"  style="width: 230px;padding-left: 0px; float:left"> <span class="input-group-addon" id="Span3" style="float: left; padding: 9px; width: auto;"><i class="fa fa-calendar"></i></span>--%>
-                                 <asp:TextBox ID="txtFromDate" visible="false" MaxLength="30" class="form-control date-picker" runat="server" style="float: left;width: 86%;"></asp:TextBox>
-                                 </div>
-					        </div>
-					        <div class="form-group col-md-4">
-					          <%--<label for="exampleInputName">ToDate</label>
-					           <div class="input-group m-b-sm" style="width: 230px;padding-left: 0px; float:left"> <span class="input-group-addon" id="Span1" style="float: left; padding: 9px; width: auto;"><i class="fa fa-calendar"></i></span>--%>
-                                <asp:TextBox ID="txtToDate" MaxLength="30" Visible="false" class="form-control date-picker" runat="server" style="float: left;width: 86%;"></asp:TextBox>
-                               </div>
-                            </div>
+                        <div class="form-group col-md-4">
+                             
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-md-4">
+                            <label for="exampleInputName">Invoice No</label>
+                            <asp:DropDownList ID="txtinvoiceno" runat="server" class="js-states form-control" AutoPostBack="true">
+                            </asp:DropDownList>
+                        </div>
+                        <div class="form-group col-md-8">
+                            <br />
+
+                            <asp:Button ID="btnReport" class="btn btn-success" runat="server"
+                                Text="Report" OnClick="btnReport_Click" Width="170px" />
+                            <asp:Button ID="btnCancel" class="btn btn-danger" runat="server" Text="Cancel"
+                                OnClick="btnCancel_Click" />
+
+                        </div>
+                        </div>
+                       <div class="row">
+                        <div class="form-group col-md-4">
+                            <label for="exampleInputName">Invoice No</label>
+                            <asp:DropDownList ID="txttaxinvoice" runat="server" class="js-states form-control" AutoPostBack="true">
+                            </asp:DropDownList>
+                        </div>
+                        <div class="form-group col-md-8">
+                            <br />
+
+                            <asp:Button ID="btnTaxInvoice" class="btn btn-success" runat="server" Text="TaxInvoice"
+                                OnClick="btnTaxInvoice_Click" Width="170px" />
+                            <asp:Button ID="btncance" class="btn btn-danger" runat="server" Text="Cancel"  OnClick="btncance_Click" />
+                        </div>
+                        </div>
+                       <div class="row">
+                        <div class="form-group col-md-4">
+                            <label for="exampleInputName">Invoice No</label>
+                            <asp:DropDownList ID="txtbos" runat="server" class="js-states form-control" AutoPostBack="true">
+                            </asp:DropDownList>
+                        </div>
+                        <div class="form-group col-md-8">
+                            <br />
+
+                            <asp:Button ID="btnbos" class="btn btn-success" runat="server" Text="Bill of Supply"
+                                OnClick="btnbos_Click" Width="170px" />
+                            <asp:Button ID="btncanc" class="btn btn-danger" runat="server" Text="Cancel"  OnClick="btncanc_Click"/>
+                        </div>
+                    </div>
 				     </div>
 			       </div>
 	

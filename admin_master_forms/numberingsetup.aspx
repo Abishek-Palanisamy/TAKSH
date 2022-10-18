@@ -68,7 +68,7 @@
 					        </div>
 					        <div class="form-group col-md-2">
 					            <label for="exampleInputName">Suffix</label>
-					            <asp:Label ID="txtSuffix" runat="server" class="form-control"></asp:Label>
+					            <asp:TextBox ID="txtSuffix" runat="server" class="form-control"></asp:TextBox>
 					        </div>
 					        <div class="form-group col-md-2">
 					           <%-- <label for="exampleInputName">StartNo</label>--%>

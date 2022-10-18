@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Configuration;
 using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
 using System.Web.Security;
@@ -11,6 +12,10 @@ using System.Web.UI.WebControls;
 using System.Web.UI.WebControls.WebParts;
 using System.Xml.Linq;
 using Altius.BusinessAccessLayer.BALDataAccess;
+
+
+
+
 public partial class Transaction_InvoiceMain : System.Web.UI.Page
 {
     BALDataAccess objdata = new BALDataAccess();
@@ -37,7 +42,7 @@ public partial class Transaction_InvoiceMain : System.Web.UI.Page
         SessionFinYearVal = Session["FinYear"].ToString();
         if (!IsPostBack)
         {
-            Page.Title = "ERP Module :: Item Master";
+            Page.Title = "ERP Module :: Invoice Entry";
             HtmlGenericControl li = (HtmlGenericControl)(Page.Master.FindControl("Link_Master"));
             li.Attributes.Add("class", "droplink active open");
         }
@@ -49,11 +54,14 @@ public partial class Transaction_InvoiceMain : System.Web.UI.Page
     {
         string query = "";
         DataTable DT = new DataTable();
-        query = "Select Invoice_Entry_No,Invoice_Entry_Date,SupplierID,SupplierName,OrderNum,NetAmount from Invoice_Main where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "'";
+        query = "Select Job_No,Invoice_No,Invoice_Date,Customer_Name from Main WHERE Ccode='"+ SessionCcode +"' and Lcode='"+ SessionLcode +"' order by Invoice_No DESC";
         DT = objdata.RptEmployeeMultipleDetails(query);
         Repeater1.DataSource = DT;
         Repeater1.DataBind();
+        
     }
+
+    
 
     protected void GridEditClick(object sender, CommandEventArgs e)
     {
@@ -61,8 +69,9 @@ public partial class Transaction_InvoiceMain : System.Web.UI.Page
         bool ErrFlag = false;
 
         DataTable dtdpurchase = new DataTable();
-        query = "select * from Invoice_Main where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And FinYearCode='" + SessionFinYearCode + "' And Invoice_Entry_No='" + e.CommandName.ToString() + "'";
+        query = "select * from Main where Invoice_No='" + e.CommandName.ToString() + "'and  Ccode='" + SessionCcode + "' and Lcode='" + SessionLcode + "' ";
         dtdpurchase = objdata.RptEmployeeMultipleDetails(query);
+        //Response.Redirect("InvoiceSub.aspx");
         string status = dtdpurchase.Rows[0]["SO_Status"].ToString();
 
         if (status == "" || status == "0")
@@ -89,24 +98,24 @@ public partial class Transaction_InvoiceMain : System.Web.UI.Page
 
         //Check With Already Approved Start
         DataTable DT_Check = new DataTable();
-        query = "Select * from Invoice_Main where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And FinYearCode='" + SessionFinYearCode + "' And Invoice_Entry_No ='" + e.CommandName.ToString() + "' And SO_Status='1'";
+        query = "Select * from Main where Invoice_No='"+e.CommandName.ToString()+ "' and Ccode='" + SessionCcode + "' and Lcode='" + SessionLcode + "' ";
         DT_Check = objdata.RptEmployeeMultipleDetails(query);
-        if (DT_Check.Rows.Count != 0)
-        {
-            ErrFlag = true;
-            ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Do not Delete Invoice Details Already Approved..');", true);
-        }
+        //if (DT_Check.Rows.Count != 0)
+        //{
+        //    ErrFlag = True;
+        //    ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Do not Delete Invoice Details Already Approved..');", true);
+        //}
         if (!ErrFlag)
         {
             DataTable DT = new DataTable();
-            query = "Select * from Invoice_Main where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And FinYearCode='" + SessionFinYearCode + "' And Invoice_Entry_No='" + e.CommandName.ToString() + "'";
+            query = "Select * from Main where Invoice_No='" + e.CommandName.ToString() + "' and Ccode='" + SessionCcode + "' and Lcode='" + SessionLcode + "' ";
             DT = objdata.RptEmployeeMultipleDetails(query);
             if (DT.Rows.Count != 0)
             {
-                query = "Delete from Invoice_Main where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And FinYearCode='" + SessionFinYearCode + "' And Invoice_Entry_No='" + e.CommandName.ToString() + "'";
+                query = "Delete from Main where Invoice_No='" + e.CommandName.ToString() + "' and  Ccode='" + SessionCcode + "' and Lcode='" + SessionLcode + "' ";
                 objdata.RptEmployeeMultipleDetails(query);
 
-                query = "Delete from Invoice_Sub where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' And FinYearCode='" + SessionFinYearCode + "' And Invoice_Entry_No='" + e.CommandName.ToString() + "'";
+                query = "Delete from Items where Invoice_No='" + e.CommandName.ToString() + "' and Ccode='" + SessionCcode + "' and Lcode='" + SessionLcode + "' ";
                 objdata.RptEmployeeMultipleDetails(query);
 
                 ScriptManager.RegisterStartupScript(this.Page, this.GetType(), "script", "SaveMsgAlert('Invoice Details Deleted Successfully');", true);

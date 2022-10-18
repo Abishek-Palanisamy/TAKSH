@@ -90,9 +90,8 @@
                                             <tr>
                                                 <th>Invoice No</th>
                                                 <th>Invoice Date</th>
-                                                <th>Supplier</th>
-                                                <th>Order No</th>
-                                                <th>Net Amt</th>
+                                                <th>Customer Name</th>
+                                                <%--<th>Net Amt</th>--%>
                                                 
                                                 <th>Mode</th>
                                             </tr>
@@ -100,18 +99,17 @@
                                 </HeaderTemplate>
                                 <ItemTemplate>
                                     <tr>
-                                         <td><%# Eval("Invoice_Entry_No")%></td>
-                                        <td><%# Eval("Invoice_Entry_Date")%></td>
-                                        <td><%# Eval("SupplierName")%></td>
-                                        <td><%# Eval("OrderNum")%></td>
-                                        <td><%# Eval("NetAmount")%></td>
+                                         <td><%# Eval("Invoice_No")%></td>
+                                        <td><%# Eval("Invoice_Date")%></td>
+                                        <td><%# Eval("Customer_Name")%></td>
+                                       <%-- <td><%# Eval("NetAmount")%></td>--%>
                                         <%--<td><%# Eval("CstNo")%></td>--%>
                                         <td>
                                             <asp:LinkButton ID="btnEditGrid" class="btn btn-success btn-sm fa fa-pencil"  runat="server" 
-                                                Text="" OnCommand="GridEditClick" CommandArgument="Edit" CommandName='<%# Eval("Invoice_Entry_No")%>'>
+                                                Text="" OnCommand="GridEditClick" CommandArgument="Edit" CommandName='<%# Eval("Invoice_No")%>'>
                                             </asp:LinkButton>
                                             <asp:LinkButton ID="btnDeleteGrid" class="btn btn-danger btn-sm fa fa-trash-o"  runat="server"
-                                                Text="" OnCommand="GridDeleteClick" CommandArgument="Delete" CommandName='<%# Eval("Invoice_Entry_No")%>' 
+                                                Text="" OnCommand="GridDeleteClick" CommandArgument="Delete" CommandName='<%# Eval("Invoice_No")%>' 
                                                 CausesValidation="true" OnClientClick="return confirm('Are you sure you want to delete this Invoice details?');">
                                             </asp:LinkButton>
                                         </td>

@@ -52,7 +52,7 @@ public partial class master_forms_ShiftMain : System.Web.UI.Page
 
     protected void GridEditClick(object sender, CommandEventArgs e)
     {
-        //txtSupplierCode.Text = e.CommandName.ToString();
+        //txtCustomerCode.Text = e.CommandName.ToString();
         //btnSearch_Click(sender, e);
 
         string Supplier_No = e.CommandName.ToString();

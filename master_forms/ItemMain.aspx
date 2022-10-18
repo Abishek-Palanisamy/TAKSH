@@ -88,32 +88,24 @@
                                     <table id="example" class="display table">
                                         <thead>
                                             <tr>
-                                                <th>Item Code</th>
+                                           <%--     <th>Item Code</th>--%>
                                                 <th>Item Name</th>
-                                                <th>Price</th>
-                                                 <th>Quantity</th>
                                                 <th>HSN Code</th>
-                                               
-                                                <%--<th>CST No</th>--%>
-                                                <%--<th>CST No</th>--%>
                                                 <th>Mode</th>
                                             </tr>
                                         </thead>
                                 </HeaderTemplate>
                                 <ItemTemplate>
                                     <tr>
-                                         <td><%# Eval("ItemCode")%></td>
-                                        <td><%# Eval("ItemName")%></td>
-                                        <td><%# Eval("Amount")%></td>
-                                        <td><%# Eval("ItemQty")%></td>
-                                        <td><%# Eval("HSNcode")%></td>
-                                        <%--<td><%# Eval("CstNo")%></td>--%>
+                                         
+                                        <td><%# Eval("Item_Name")%></td>
+                                        <td><%# Eval("HSN_Code")%></td>
                                         <td>
                                             <asp:LinkButton ID="btnEditGrid" class="btn btn-success btn-sm fa fa-pencil"  runat="server" 
-                                                Text="" OnCommand="GridEditClick" CommandArgument="Edit" CommandName='<%# Eval("ItemCode")%>'>
+                                                Text="" OnCommand="GridEditClick" CommandArgument="Edit" CommandName='<%# Eval("Item_Name")%>'>
                                             </asp:LinkButton>
                                             <asp:LinkButton ID="btnDeleteGrid" class="btn btn-danger btn-sm fa fa-trash-o"  runat="server"
-                                                Text="" OnCommand="GridDeleteClick" CommandArgument="Delete" CommandName='<%# Eval("ItemCode")%>' 
+                                                Text="" OnCommand="GridDeleteClick" CommandArgument="Delete" CommandName='<%# Eval("Item_Name")%>' 
                                                 CausesValidation="true" OnClientClick="return confirm('Are you sure you want to delete this Item details?');">
                                             </asp:LinkButton>
                                         </td>

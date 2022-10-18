@@ -174,10 +174,10 @@ public partial class Transaction_CottonInwardDetails : System.Web.UI.Page
         DataTable Main_DT = new DataTable();
         query = "select LotNo,LotDate,Total_InwardsBaleWeight,BaleWeight,AdjustWeight,AdjustStatus from Weight_List_Main";
         query = query + " where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' and";
-        if (txtSupplierName.SelectedIndex != 0)
-        {
-            query = query + " Supp_Name='" + txtSupplierName.SelectedItem.Text + "' and";
-        }
+        //if (txtcustomername.SelectedIndex != 0)
+        //{
+        //    query = query + " Supp_Name='" + txtcustomername.SelectedItem.Text + "' and";
+        //}
         query = query + " FinYearCode='" + SessionFinYearCode + "' order by LotNo Asc";
         Main_DT = objdata.RptEmployeeMultipleDetails(query);
         if (Main_DT.Rows.Count > 0)
@@ -191,17 +191,17 @@ public partial class Transaction_CottonInwardDetails : System.Web.UI.Page
     {
         string query = "";
         DataTable dtdsupp = new DataTable();
-        txtSupplierName.Items.Clear();
+        //txtcustomername.Items.Clear();
         query = "Select * from MstSupplier where Ccode='" + SessionCcode + "' And Lcode='" + SessionLcode + "' order by SuppName Asc";
         dtdsupp = objdata.RptEmployeeMultipleDetails(query);
-        txtSupplierName.DataSource = dtdsupp;
+        //txtcustomername.DataSource = dtdsupp;
         DataRow dr = dtdsupp.NewRow();
         dr["SuppCode"] = "-Select-";
         dr["SuppName"] = "-Select-";
         dtdsupp.Rows.InsertAt(dr, 0);
-        txtSupplierName.DataTextField = "SuppName";
-        txtSupplierName.DataValueField = "SuppCode";
-        txtSupplierName.DataBind();
+        //txtcustomername.DataTextField = "SuppName";
+        //txtcustomername.DataValueField = "SuppCode";
+        //txtcustomername.DataBind();
     }
     public void Date_Loading()
     {
@@ -257,7 +257,7 @@ public partial class Transaction_CottonInwardDetails : System.Web.UI.Page
 
             ddlAgentName.SelectedIndex = 0;
             ddlPurchaseOrderNo.SelectedIndex = 0;
-            txtSupplierName.SelectedIndex = 0;
+            //txtcustomername.SelectedIndex = 0;
             txtVarietyName.Text = "";
             txtVarietyCode.Text = "";
             txtNetAmount.Text = "";
@@ -269,7 +269,7 @@ public partial class Transaction_CottonInwardDetails : System.Web.UI.Page
 
             ddlAgentName.SelectedIndex = 0;
             ddlPurchaseOrderNo.SelectedIndex = 0;
-            txtSupplierName.SelectedIndex = 0;
+            //txtcustomername.SelectedIndex = 0;
             txtVarietyName.Text = "";
             txtVarietyCode.Text = "";
             txtNetAmount.Text = "";
@@ -299,14 +299,14 @@ public partial class Transaction_CottonInwardDetails : System.Web.UI.Page
         if (Main_DT.Rows.Count != 0)
         {
             ddlAgentName.SelectedValue = Main_DT.Rows[0]["AgentID"].ToString();
-            txtSupplierName.SelectedValue = Main_DT.Rows[0]["SupplierID"].ToString();
+            //txtcustomername.SelectedValue = Main_DT.Rows[0]["SupplierID"].ToString();
             txtVarietyName.Text = Main_DT.Rows[0]["VarietyName"].ToString();
             txtVarietyCode.Text = Main_DT.Rows[0]["VarietyID"].ToString();
             txtNetAmount.Text = Main_DT.Rows[0]["NetAmount"].ToString();
             //txtBaleWeight.Text = Main_DT.Rows[0]["Qty"].ToString();
             txtRatePerCandy.Text = Main_DT.Rows[0]["Rate"].ToString();
             //ddlAgentName.Enabled = false;
-            //txtSupplierName.Enabled = false;
+            //txtcustomername.Enabled = false;
             //txtVarietyName.Enabled = false;
             //txtVarietyCode.Enabled = false;
             //txtNetAmount.Enabled = false;
@@ -441,14 +441,14 @@ public partial class Transaction_CottonInwardDetails : System.Web.UI.Page
             }
 
 
-            if (txtSupplierName.SelectedItem.Text == "-Select-")
-            {
-                SupplierName = "";
-            }
-            else
-            {
-                SupplierName = txtSupplierName.SelectedItem.Text;
-            }
+            //if (txtcustomername.SelectedItem.Text == "-Select-")
+            //{
+            //    SupplierName = "";
+            //}
+            //else
+            //{
+            //    SupplierName = txtcustomername.SelectedItem.Text;
+            //}
 
             query = "Select * from CottonInwards where LotNo='" + txtLotNo.Text + "' and Ccode='" + SessionCcode + "' and Lcode='" + SessionLcode + "'";
             dt_LotNo = objdata.RptEmployeeMultipleDetails(query);
@@ -459,30 +459,30 @@ public partial class Transaction_CottonInwardDetails : System.Web.UI.Page
             else
             {
                 //Insert Main Table
-                query = "Insert Into CottonInwards(Ccode,Lcode,FinYearCode,FinYearVal,Ctn_Inwards_No,";
-                query = query + "Ctn_Inwards_Date,GatePassIN,LotNo,LotDate,Type,Purchase_Order_No,AgentID,";
-                query = query + "AgentName,Supp_Code,Supp_Name,InvoiceNo,InvoiceDate,TransportCode,TransportName,";
-                query = query + "StationCode,StationName,LorryNo,LorryFright,PartyLotNo,";
-                query = query + "PressMarkNo,VarietyCode,VarietyName,NoOfBale,RatePerCandy,CandyWeight,BaleWeight,";
-                query = query + "NetAmount,Cotton_Stable,Cotton_Mic,Cotton_Lengh,Cotton_Master,Cottin_Others,UserID,UserName,CI_Status,D_Status,ColorName,GoDownID,GoDownName,CountCode,CountName,TareWeight,NetWeight,Weighbridge,InformWeight)";
-                query = query + "Values('" + SessionCcode + "','" + SessionLcode + "','" + SessionFinYearCode + "',";
-                query = query + "'" + SessionFinYearVal + "','" + txtCottonInwardsNo.Text + "',";
-                query = query + "'" + txtCottonInwardsDate.Text + "','',";
-                query = query + "'" + txtLotNo.Text + "','" + txtLotDate.Text + "',";
-                query = query + "'" + RdpActiveMode.SelectedValue + "','" + PurchaseOrderNo + "',";
-                query = query + "'" + ddlAgentName.SelectedValue + "','" + AgentName + "',";
-                query = query + "'" + txtSupplierName.SelectedValue + "','" + SupplierName + "',";
-                query = query + "'" + txtInvoiceNo.Text + "','" + txtInvoiceDate.Text + "',";
-                query = query + "'" + txtTransportName.SelectedValue + "','" + txtTransportName.SelectedItem.Text + "',";
-                query = query + "'" + txtstationName.SelectedValue + "','" + txtstationName.SelectedItem.Text + "',";
-                query = query + "'" + txtLorryNo.Text + "','" + txtLorryFright.Text + "',";
-                //query = query + "'" + txtpartyPRno2.Text + "','" + txtpartyPRno3.Text + "','" + txtpartyPRno4.Text + "',";
-                query = query + "'" + txtPartyLotNo.Text + "','" + txtPressMarkNo.Text + "','" + txtVarietyCode.Text + "',";
-                query = query + "'" + txtVarietyName.Text + "','" + txtBaleNo.Text + "','" + txtRatePerCandy.Text + "',";
-                query = query + "'" + txtCandyweight.Text + "','" + txtBaleWeight.Text + "','" + txtNetAmount.Text + "',";
-                query = query + "'" + txtCottonStable.Text + "','" + txtCotton_Mic.Text + "','" + txtLengh.Text + "','" + txtMaster.Text + "','" + txtOthers.Text + "',";
-                query = query + "'" + SessionUserID + "','" + SessionUserName + "','0','0','" + ddlColor.SelectedValue + "','" + ddlGodownID.SelectedValue + "','" + ddlGodownID.SelectedItem.Text + "',";
-                query = query + "'" + txtCountCode.SelectedValue + "','" + txtCountName.Text + "','" + txtTareWeight.Text + "','" + txtNetWeight.Text + "','" + txtBridge.Text + "','" + txtInformWeight.Text + "')";
+                //query = "Insert Into CottonInwards(Ccode,Lcode,FinYearCode,FinYearVal,Ctn_Inwards_No,";
+                //query = query + "Ctn_Inwards_Date,GatePassIN,LotNo,LotDate,Type,Purchase_Order_No,AgentID,";
+                //query = query + "AgentName,Supp_Code,Supp_Name,InvoiceNo,InvoiceDate,TransportCode,TransportName,";
+                //query = query + "StationCode,StationName,LorryNo,LorryFright,PartyLotNo,";
+                //query = query + "PressMarkNo,VarietyCode,VarietyName,NoOfBale,RatePerCandy,CandyWeight,BaleWeight,";
+                //query = query + "NetAmount,Cotton_Stable,Cotton_Mic,Cotton_Lengh,Cotton_Master,Cottin_Others,UserID,UserName,CI_Status,D_Status,ColorName,GoDownID,GoDownName,CountCode,CountName,TareWeight,NetWeight,Weighbridge,InformWeight)";
+                //query = query + "Values('" + SessionCcode + "','" + SessionLcode + "','" + SessionFinYearCode + "',";
+                //query = query + "'" + SessionFinYearVal + "','" + txtCottonInwardsNo.Text + "',";
+                //query = query + "'" + txtCottonInwardsDate.Text + "','',";
+                //query = query + "'" + txtLotNo.Text + "','" + txtLotDate.Text + "',";
+                //query = query + "'" + RdpActiveMode.SelectedValue + "','" + PurchaseOrderNo + "',";
+                //query = query + "'" + ddlAgentName.SelectedValue + "','" + AgentName + "',";
+                //query = query + "'" + txtcustomername.SelectedValue + "','" + SupplierName + "',";
+                //query = query + "'" + txtInvoiceNo.Text + "','" + txtInvoiceDate.Text + "',";
+                //query = query + "'" + txtTransportName.SelectedValue + "','" + txtTransportName.SelectedItem.Text + "',";
+                //query = query + "'" + txtstationName.SelectedValue + "','" + txtstationName.SelectedItem.Text + "',";
+                //query = query + "'" + txtLorryNo.Text + "','" + txtLorryFright.Text + "',";
+                ////query = query + "'" + txtpartyPRno2.Text + "','" + txtpartyPRno3.Text + "','" + txtpartyPRno4.Text + "',";
+                //query = query + "'" + txtPartyLotNo.Text + "','" + txtPressMarkNo.Text + "','" + txtVarietyCode.Text + "',";
+                //query = query + "'" + txtVarietyName.Text + "','" + txtBaleNo.Text + "','" + txtRatePerCandy.Text + "',";
+                //query = query + "'" + txtCandyweight.Text + "','" + txtBaleWeight.Text + "','" + txtNetAmount.Text + "',";
+                //query = query + "'" + txtCottonStable.Text + "','" + txtCotton_Mic.Text + "','" + txtLengh.Text + "','" + txtMaster.Text + "','" + txtOthers.Text + "',";
+                //query = query + "'" + SessionUserID + "','" + SessionUserName + "','0','0','" + ddlColor.SelectedValue + "','" + ddlGodownID.SelectedValue + "','" + ddlGodownID.SelectedItem.Text + "',";
+                //query = query + "'" + txtCountCode.SelectedValue + "','" + txtCountName.Text + "','" + txtTareWeight.Text + "','" + txtNetWeight.Text + "','" + txtBridge.Text + "','" + txtInformWeight.Text + "')";
 
 
                 objdata.RptEmployeeMultipleDetails(query);
@@ -490,7 +490,7 @@ public partial class Transaction_CottonInwardDetails : System.Web.UI.Page
 
                 //query = "Insert into Payment_Status(Ccode,Lcode,FinYearCode,FinYearVal,Trans_No,Date,Type,Supplier_ID,Supplier_Name,Bill_Amt,Paid_Amt,Advance_Amt)";
                 //query = query + "  values('" + SessionCcode + "','" + SessionLcode + "','" + SessionFinYearCode + "','" + SessionFinYearVal + "','" + txtCottonInwardsNo.Text + "','" + txtCottonInwardsDate.Text + "',";
-                //query = query + " 'INWARDS','" + txtSupplierName.SelectedValue + "','" + txtSupplierName.SelectedItem.Text + "','" + txtNetAmount.Text + "','0','0' )";
+                //query = query + " 'INWARDS','" + txtcustomername.SelectedValue + "','" + txtcustomername.SelectedItem.Text + "','" + txtNetAmount.Text + "','0','0' )";
                 //objdata.RptEmployeeMultipleDetails(query);
 
 
@@ -538,7 +538,7 @@ public partial class Transaction_CottonInwardDetails : System.Web.UI.Page
         ddlPurchaseOrderNo.Enabled = false;
         ddlAgentName.Enabled = false;
         txtLotDate.Enabled = false;
-        txtSupplierName.Enabled = false;
+        //txtcustomername.Enabled = false;
         txtInvoiceNo.Enabled = false;
         txtInvoiceDate.Enabled = false;
         txtTransportName.Enabled = false;
@@ -570,8 +570,8 @@ public partial class Transaction_CottonInwardDetails : System.Web.UI.Page
             txtCottonInwardsDate.Text = Main_DT.Rows[0]["Ctn_Inwards_Date"].ToString();
             txtLotNo.Text = Main_DT.Rows[0]["LotNo"].ToString();
             txtLotDate.Text = Main_DT.Rows[0]["LotDate"].ToString();
-            //txtSupplierName.SelectedValue = Main_DT.Rows[0]["Supp_Code"].ToString();
-            //txtSupplierName.SelectedItem.Text = Main_DT.Rows[0]["Supp_Name"].ToString();
+            //txtcustomername.SelectedValue = Main_DT.Rows[0]["Supp_Code"].ToString();
+            //txtcustomername.SelectedItem.Text = Main_DT.Rows[0]["Supp_Name"].ToString();
             txtInvoiceNo.Text = Main_DT.Rows[0]["InvoiceNo"].ToString();
             txtInvoiceDate.Text = Main_DT.Rows[0]["InvoiceDate"].ToString();
             txtTransportName.SelectedValue = Main_DT.Rows[0]["TransportCode"].ToString();
@@ -599,14 +599,14 @@ public partial class Transaction_CottonInwardDetails : System.Web.UI.Page
             }
 
             SupplierName = Main_DT.Rows[0]["Supp_Code"].ToString();
-            if (SupplierName.ToString() == "")
-            {
-                txtSupplierName.SelectedIndex = 0;
-            }
-            else
-            {
-                txtSupplierName.SelectedValue = Main_DT.Rows[0]["Supp_Code"].ToString();
-            }
+            //if (SupplierName.ToString() == "")
+            //{
+            //    txtcustomername.SelectedIndex = 0;
+            //}
+            //else
+            //{
+            //    txtcustomername.SelectedValue = Main_DT.Rows[0]["Supp_Code"].ToString();
+            //}
 
 
             //ddlPurchaseOrderNo.SelectedValue = Main_DT.Rows[0]["Purchase_Order_No"].ToString();
@@ -664,7 +664,7 @@ public partial class Transaction_CottonInwardDetails : System.Web.UI.Page
           
         }
         txtCottonInwardsNo.Text = ""; txtCottonInwardsDate.Text = "";
-        txtLotNo.Text = ""; txtLotDate.Text = ""; txtSupplierName.SelectedItem.Text = ""; txtInvoiceNo.Text = "";
+        //txtLotNo.Text = ""; txtLotDate.Text = ""; txtcustomername.SelectedItem.Text = ""; txtInvoiceNo.Text = "";
         txtInvoiceDate.Text = ""; txtTransportName.SelectedItem.Text = "";
         Station_Name_Load();
         Supplier_Name_Load();
@@ -701,7 +701,7 @@ public partial class Transaction_CottonInwardDetails : System.Web.UI.Page
     }
 
 
-    protected void txtSupplierName_SelectedIndexChanged(object sender, EventArgs e)
+    protected void txtcustomername_SelectedIndexChanged(object sender, EventArgs e)
     {
         Load_Data_View();
     }

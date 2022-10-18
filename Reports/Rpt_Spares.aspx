@@ -50,7 +50,7 @@
                             </div>		        
 					        <div class="form-group col-md-4">
 					            <label for="exampleInputName">Supplier Name</label></label>
-                                <asp:DropDownList ID="txtSupplierName" runat="server" class="js-states form-control">
+                                <asp:DropDownList ID="txtcustomername" runat="server" class="js-states form-control">
                                 </asp:DropDownList>
                                 
 					        </div>
